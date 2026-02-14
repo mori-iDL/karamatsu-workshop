@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>森が育む、いのちの循環 — クリスマスワークショップ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+            line-height: 1.8;
+            color: #2c3e2a;
+            background: linear-gradient(135deg, #f8f9f5 0%, #f0f4ec 100%);
+            padding: 40px 60px;
+            max-width: 210mm;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-family: 'Hiragino Mincho ProN', 'Yu Mincho', 'MS Mincho', serif;
+            font-size: 26px;
+            font-weight: 400;
+            color: #1a5a3a;
+            text-align: center;
+            margin-top: 25px;
+            margin-bottom: 8px;
+            letter-spacing: 0.12em;
+        }
+        
+        .subtitle {
+            font-family: 'Hiragino Kaku Gothic ProN', sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            color: #c41e3a;
+            text-align: center;
+            margin-bottom: 6px;
+            letter-spacing: 0.08em;
+        }
+        
+        .workshop-info {
+            font-size: 11px;
+            color: #5a6a5a;
+            text-align: center;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        
+        .formula {
+            font-family: 'Courier New', monospace;
+            font-size: 15px;
+            color: #c41e3a;
+            text-align: center;
+            margin: 15px 0;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.08) 0%, rgba(26, 90, 58, 0.08) 100%);
+            border-left: 4px solid #c41e3a;
+            border-right: 4px solid #1a5a3a;
+        }
+        
+        h2 {
+            font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+            font-size: 18px;
+            font-weight: 400;
+            color: #1a5a3a;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #1a5a3a;
+            letter-spacing: 0.08em;
+        }
+        
+        h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2a5a3a;
+            margin-top: 18px;
+            margin-bottom: 8px;
+            padding-left: 12px;
+            border-left: 4px solid #c41e3a;
+        }
+        
+        h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #3a5a3a;
+            margin-top: 12px;
+            margin-bottom: 6px;
+        }
+        
+        p {
+            font-size: 12px;
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+        
+        .intro-box {
+            background: linear-gradient(135deg, #f5f8f5 0%, #faf5f5 100%);
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #1a5a3a;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .intro-box p {
+            margin-bottom: 6px;
+            font-style: italic;
+            color: #3a5a4a;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.1) 0%, rgba(26, 90, 58, 0.1) 100%);
+            padding: 12px 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border: 1px solid rgba(26, 90, 58, 0.3);
+        }
+        
+        .forest-data {
+            background: #f5f8f5;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #c5d5c5;
+        }
+        
+        .forest-data h4 {
+            margin-bottom: 10px;
+            color: #1a5a3a;
+        }
+        
+        .forest-data ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .forest-data li {
+            padding: 5px 0;
+            border-bottom: 1px dashed #d5e0d5;
+            font-size: 11px;
+        }
+        
+        .forest-data li:last-child {
+            border-bottom: none;
+        }
+        
+        .forest-data li strong {
+            color: #1a5a3a;
+        }
+        
+        .tree-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+        
+        .tree-item {
+            background: white;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border-left: 3px solid #1a5a3a;
+            font-size: 10px;
+        }
+        
+        .tree-item strong {
+            color: #1a5a3a;
+            font-size: 11px;
+        }
+        
+        .tree-steps {
+            background: #f8faf8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #c5d5c5;
+        }
+        
+        .tree-steps ol {
+            padding-left: 20px;
+        }
+        
+        .tree-steps li {
+            font-size: 12px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        
+        .paint-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 12px 0;
+        }
+        
+        .paint-item {
+            background: #fff;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border-left: 4px solid;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .paint-red { border-left-color: #c41e3a; }
+        .paint-green { border-left-color: #1a5a3a; }
+        .paint-natural { border-left-color: #d4a574; }
+        
+        .paint-item strong {
+            display: block;
+            font-size: 11px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+        
+        .paint-item span {
+            font-size: 13px;
+            font-weight: 600;
+        }
+        
+        /* 9つの物語テーブル */
+        .story-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 10px;
+        }
+        
+        .story-table th {
+            background: linear-gradient(135deg, #1a5a3a 0%, #2a6a4a 100%);
+            color: white;
+            padding: 8px 10px;
+            text-align: left;
+            font-size: 11px;
+        }
+        
+        .story-table td {
+            padding: 10px;
+            border-bottom: 1px solid #e0e8e0;
+            vertical-align: top;
+            line-height: 1.5;
+        }
+        
+        .story-table tr:nth-child(even) {
+            background: #f8faf8;
+        }
+        
+        .stage-title {
+            font-weight: 700;
+            color: #1a5a3a;
+            font-size: 11px;
+            display: block;
+            margin-bottom: 3px;
+        }
+        
+        .stage-subtitle {
+            font-size: 9px;
+            color: #666;
+        }
+        
+        .tech-tag {
+            display: inline-block;
+            background: #1a5a3a;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 8px;
+            margin-right: 3px;
+            margin-bottom: 3px;
+        }
+        
+        /* デジタル制作ボックス */
+        .digital-box {
+            background: linear-gradient(135deg, #f0f5f8 0%, #f5f8f5 100%);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #b0c5d0;
+        }
+        
+        .digital-box h4 {
+            color: #2a5080;
+            margin-bottom: 10px;
+        }
+        
+        .tool-flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        
+        .tool-item {
+            background: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            border: 1px solid #a0b5c0;
+            font-weight: 500;
+        }
+        
+        .tool-arrow {
+            color: #c41e3a;
+            font-weight: bold;
+        }
+        
+        /* 組み立て図 */
+        .assembly-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            margin: 20px 0;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 8px;
+        }
+        
+        .assembly-step {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .assembly-step svg {
+            margin-bottom: 8px;
+        }
+        
+        .assembly-step p {
+            font-size: 10px;
+            color: #666;
+            text-align: center;
+        }
+        
+        /* ima Design Lab ボックス */
+        .about-box {
+            background: linear-gradient(135deg, #f8f5f0 0%, #f5f8f5 100%);
+            padding: 18px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 1px solid #d5c5b5;
+        }
+        
+        .about-box h3 {
+            border-left: none;
+            padding-left: 0;
+            color: #1a5a3a;
+            margin-top: 0;
+        }
+        
+        .about-vision {
+            background: #f5f8f5;
+            padding: 12px;
+            margin: 12px 0;
+            border-left: 4px solid #1a5a3a;
+            font-style: italic;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+        
+        /* おわりにボックス */
+        .ending-box {
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.08) 0%, rgba(26, 90, 58, 0.12) 100%);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .ending-box p {
+            text-align: center;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+        
+        .ending-message {
+            font-family: 'Hiragino Mincho ProN', serif;
+            font-size: 15px;
+            color: #1a5a3a;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+        
+        /* クレジット */
+        .credit {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #c5d5c5;
+            text-align: center;
+            font-size: 10px;
+            color: #7a8a7a;
+        }
+        
+        ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+        
+        li {
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        
+        hr {
+            border: none;
+            border-top: 1px solid #d5e0d5;
+            margin: 25px 0;
+        }
+        
+        .christmas-icon {
+            text-align: center;
+            font-size: 24px;
+            margin: 10px 0;
+        }
+        
+        .caution-box {
+            background: #fff8e8;
+            border: 1px solid #f0d080;
+            border-radius: 6px;
+            padding: 10px 15px;
+            margin: 10px 0;
+            font-size: 11px;
+        }
+        
+        .caution-box strong {
+            color: #b08030;
+        }
+        
+        /* SVGの通常表示用max-width */
+        .water-svg {
+            max-width: 500px;
+        }
+        .carbon-svg {
+            max-width: 460px;
+        }
+        .circulation-svg {
+            max-width: 480px;
+        }
+        
+        /* 印刷用CSS - PDF最適化（根本的再設計） */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm 18mm 12mm 15mm;
+            }
+            
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                box-sizing: border-box !important;
+            }
+            
+            html, body {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow-x: hidden !important;
+                background: white !important;
+                font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
+                font-size: 9pt;
+                font-weight: 400;
+                line-height: 1.75;
+                color: #2a3a2a !important;
+                letter-spacing: 0.02em;
+            }
+            
+            /* 段落 - ゆったりとしたスペースを確保 */
+            p {
+                orphans: 3;
+                widows: 3;
+                margin-bottom: 5mm;
+                font-weight: 400;
+                font-size: 9pt;
+                line-height: 1.8;
+                color: #2a3a2a !important;
+            }
+            
+            .christmas-icon {
+                font-size: 18px;
+                margin: 1mm 0;
+            }
+            
+            h1 {
+                font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+                font-size: 15pt;
+                font-weight: 500;
+                color: #1a5a3a !important;
+                margin-top: 0;
+                margin-bottom: 1mm;
+                page-break-after: avoid;
+                letter-spacing: 0.1em;
+            }
+            
+            .subtitle {
+                font-size: 8.5pt;
+                font-weight: 400;
+                color: #c41e3a !important;
+                margin-bottom: 1mm;
+                page-break-after: avoid;
+                letter-spacing: 0.05em;
+            }
+            
+            .workshop-info {
+                font-size: 7pt;
+                font-weight: 400;
+                color: #4a5a4a !important;
+                margin-bottom: 1.5mm;
+                line-height: 1.4;
+                page-break-after: avoid;
+            }
+            
+            .formula {
+                font-family: 'Courier New', monospace;
+                font-size: 8pt;
+                font-weight: 500;
+                color: #c41e3a !important;
+                margin: 1.5mm 0;
+                padding: 3pt 8pt;
+                background: linear-gradient(135deg, rgba(196, 30, 58, 0.06) 0%, rgba(26, 90, 58, 0.06) 100%) !important;
+                border-left: 3px solid #c41e3a !important;
+                border-right: 3px solid #1a5a3a !important;
+                page-break-inside: avoid;
+            }
+            
+            hr {
+                margin: 2mm 0;
+                border: none;
+                border-top: 1px solid #d5e0d5 !important;
+                page-break-after: avoid;
+            }
+            
+            /* 1ページ目：段落間にゆとりを持たせる */
+            .section-block {
+                margin-bottom: 3mm !important;
+            }
+            
+            .intro-box {
+                margin: 5mm 0 !important;
+                padding: 12pt 15pt !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            
+            .intro-box p {
+                margin-bottom: 4mm !important;
+                font-size: 9pt !important;
+                line-height: 1.7 !important;
+            }
+            
+            .highlight-box {
+                margin: 5mm 0 !important;
+                padding: 12pt 15pt !important;
+                max-width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            
+            /* 1ページ目の製品画像周り */
+            .product-intro {
+                margin: 18px 0 !important;
+                gap: 18px !important;
+            }
+            
+            .product-intro img {
+                width: 65px !important;
+            }
+            
+            .highlight-box p {
+                margin-bottom: 2mm !important;
+                font-size: 8pt !important;
+            }
+            
+            h2 {
+                font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+                font-size: 10pt;
+                font-weight: 500;
+                color: #1a5a3a !important;
+                margin-top: 6mm;
+                margin-bottom: 4mm;
+                padding-bottom: 1.5mm;
+                border-bottom: 2px solid #1a5a3a !important;
+                page-break-after: avoid;
+                letter-spacing: 0.05em;
+            }
+            
+            h3 {
+                font-size: 9pt;
+                font-weight: 600;
+                color: #2a5a3a !important;
+                margin-top: 5mm;
+                margin-bottom: 3mm;
+                padding-left: 6pt;
+                border-left: 3px solid #c41e3a !important;
+                page-break-after: avoid;
+            }
+            
+            h4 {
+                font-size: 8.5pt;
+                font-weight: 600;
+                color: #3a5a3a !important;
+                margin-top: 4mm;
+                margin-bottom: 3mm;
+                page-break-after: avoid;
+            }
+            
+            ul, ol {
+                margin-bottom: 1.5mm;
+                padding-left: 14pt;
+                page-break-inside: avoid;
+            }
+            
+            li {
+                font-size: 7.5pt;
+                font-weight: 400;
+                color: #2a3a2a !important;
+                margin-bottom: 0.5mm;
+                line-height: 1.4;
+            }
+            
+            strong {
+                font-weight: 600;
+                color: #1a5a3a !important;
+            }
+            
+            /* ===== ページ構成の制御 ===== */
+            
+            .section-divider {
+                display: none !important;
+            }
+            
+            .section-title {
+                margin-top: 0 !important;
+                padding-top: 0;
+                border-top: none;
+                font-size: 11pt;
+                font-weight: 600;
+                color: #1a5a3a !important;
+                page-break-after: avoid;
+            }
+            
+            /* ===== ページ2：岩手県の森セクション ===== */
+            .iwate-section {
+                page-break-before: always !important;
+            }
+            
+            .iwate-section h2 {
+                margin-top: 0 !important;
+                margin-bottom: 1.5mm !important;
+            }
+            
+            .iwate-section h3 {
+                margin-top: 1.5mm !important;
+                margin-bottom: 1mm !important;
+            }
+            
+            .iwate-section p {
+                margin-bottom: 1.5mm !important;
+                font-size: 7.5pt !important;
+                line-height: 1.4 !important;
+            }
+            
+            .iwate-section .forest-data {
+                padding: 5pt 8pt !important;
+                margin: 1.5mm 0 !important;
+            }
+            
+            .iwate-section .forest-data li {
+                padding: 1pt 0 !important;
+                font-size: 7pt !important;
+                line-height: 1.3 !important;
+            }
+            
+            .iwate-section .tree-info {
+                margin: 1.5mm 0 !important;
+            }
+            
+            .iwate-section .tree-item {
+                padding: 3pt 6pt !important;
+                font-size: 7pt !important;
+            }
+            
+            .iwate-section .tree-item h4 {
+                margin-top: 0 !important;
+                margin-bottom: 0.5mm !important;
+                font-size: 7.5pt !important;
+            }
+            
+            .iwate-section .infographic {
+                margin: 2mm 0 !important;
+                padding: 6pt !important;
+            }
+            
+            /* カーボンインフォグラフィック - 3ページ目で高さ最大化 */
+            .iwate-section .carbon-infographic {
+                margin: 0 0 3.5mm 0 !important;
+                padding: 3pt !important;
+            }
+            
+            .iwate-section .carbon-infographic svg {
+                max-height: 155px !important;
+                width: 100% !important;
+            }
+            
+            .iwate-section .carbon-infographic p {
+                font-size: 5pt !important;
+                margin-top: 0.3mm !important;
+                margin-bottom: 0 !important;
+                line-height: 1.15 !important;
+            }
+            
+            /* 循環インフォグラフィック - 3ページ目で高さ最大化 */
+            .iwate-section .circulation-infographic {
+                margin: 0 !important;
+                padding: 3pt !important;
+            }
+            
+            .iwate-section .circulation-infographic svg {
+                max-height: 255px !important;
+                width: 100% !important;
+            }
+            
+            .iwate-section .circulation-infographic p {
+                font-size: 5pt !important;
+                margin-top: 0.3mm !important;
+            }
+            
+            .iwate-section .section-block p {
+                margin-bottom: 1mm !important;
+                font-size: 7.5pt !important;
+            }
+            
+            .iwate-section .section-block h3 {
+                margin-top: 1.5mm !important;
+                margin-bottom: 1mm !important;
+            }
+            
+            /* ===== ページ3：まずは体験セクション ===== */
+            .experience-section {
+                page-break-before: always !important;
+            }
+            
+            .experience-section p {
+                margin-bottom: 5mm !important;
+                font-size: 9pt !important;
+                line-height: 1.8 !important;
+            }
+            
+            .experience-section h2 {
+                margin-top: 0 !important;
+                margin-bottom: 5mm !important;
+            }
+            
+            .experience-section h3 {
+                margin-top: 6mm !important;
+                margin-bottom: 4mm !important;
+            }
+            
+            .experience-section h4 {
+                margin-top: 5mm !important;
+                margin-bottom: 3mm !important;
+            }
+            
+            .experience-section .digital-box {
+                margin: 6mm 0 !important;
+                padding: 14pt 16pt !important;
+            }
+            
+            .experience-section .highlight-box {
+                margin: 5mm 0 !important;
+                padding: 12pt 15pt !important;
+            }
+            
+            .experience-section img[alt="唐松キューブ 9つのデザインパターン"] {
+                max-width: 260px !important;
+                width: 260px !important;
+            }
+            
+            /* ===== デジタルデザインの魔法セクション（3ページ目に続く） ===== */
+            .digital-section {
+                page-break-before: auto !important;
+                page-break-inside: avoid !important;
+            }
+            
+            .digital-section p {
+                margin-bottom: 4mm !important;
+            }
+            
+            .digital-section h3 {
+                margin-top: 5mm !important;
+                margin-bottom: 3mm !important;
+            }
+            
+            .digital-section .forest-data {
+                margin: 5mm 0 !important;
+                padding: 10pt 12pt !important;
+            }
+            
+            .digital-section .forest-data li {
+                padding: 4pt 0 !important;
+                line-height: 1.55 !important;
+            }
+            
+            .digital-section .highlight-box {
+                margin: 5mm 0 !important;
+            }
+            
+            .digital-section .digital-box {
+                margin: 5mm 0 !important;
+            }
+            
+            /* ===== 9つの物語セクション ===== */
+            .story-section {
+                page-break-before: always !important;
+            }
+            
+            .story-section .section-title {
+                page-break-after: avoid !important;
+                margin-bottom: 4mm !important;
+                font-size: 11pt !important;
+            }
+            
+            .story-section > p {
+                margin-bottom: 4mm !important;
+                font-size: 8.5pt !important;
+                page-break-after: avoid !important;
+            }
+            
+            /* ===== ページ6：クリスマスツリーセクション ===== */
+            .tree-making-section {
+                page-break-before: always !important;
+            }
+            
+            .tree-making-section p {
+                margin-bottom: 4mm !important;
+            }
+            
+            .tree-making-section h3 {
+                margin-top: 5mm !important;
+                margin-bottom: 3mm !important;
+            }
+            
+            .tree-making-section .paint-info {
+                margin: 4mm 0 !important;
+            }
+            
+            .tree-making-section .tree-steps {
+                margin: 4mm 0 !important;
+            }
+            
+            /* ===== ページ7：これからのモノづくりセクション ===== */
+            .future-section {
+                page-break-before: always !important;
+            }
+            
+            .future-section p {
+                margin-bottom: 2.5mm !important;
+                font-size: 8pt !important;
+            }
+            
+            .future-section h2 {
+                margin-top: 0 !important;
+                margin-bottom: 2mm !important;
+            }
+            
+            .future-section h3 {
+                margin-top: 3mm !important;
+                margin-bottom: 2mm !important;
+                font-size: 8.5pt !important;
+            }
+            
+            .future-section .forest-data {
+                padding: 6pt 10pt !important;
+                margin: 2mm 0 !important;
+            }
+            
+            .future-section .forest-data li {
+                font-size: 7.5pt !important;
+                padding: 2pt 0 !important;
+                line-height: 1.4 !important;
+            }
+            
+            .future-section .about-vision {
+                padding: 6pt 10pt !important;
+                margin: 2mm 0 !important;
+                font-size: 8pt !important;
+                line-height: 1.5 !important;
+            }
+            
+            .future-section .highlight-box {
+                margin: 2mm 0 !important;
+                padding: 8pt 10pt !important;
+            }
+            
+            .future-section .intro-box {
+                margin: 2mm 0 !important;
+                padding: 8pt 10pt !important;
+            }
+            
+            /* ===== おわりにセクション ===== */
+            .ending-section {
+                page-break-before: avoid !important;
+                page-break-inside: avoid;
+                margin-top: 2mm !important;
+            }
+            
+            .ending-section p {
+                margin-bottom: 2mm !important;
+                font-size: 8pt !important;
+                line-height: 1.5 !important;
+            }
+            
+            /* ===== 9つの物語テーブル ===== */
+            .story-table {
+                font-size: 7pt;
+                width: 100%;
+                page-break-inside: avoid !important;
+                border-collapse: collapse;
+                margin-top: 0 !important;
+            }
+            
+            .story-table th {
+                font-size: 7.5pt;
+                font-weight: 600;
+                padding: 4pt 5pt;
+                background: linear-gradient(135deg, #1a5a3a 0%, #2a6a4a 100%) !important;
+                color: white !important;
+                text-align: left;
+            }
+            
+            .story-table td {
+                padding: 4pt 5pt;
+                font-size: 7pt;
+                font-weight: 400;
+                line-height: 1.4;
+                vertical-align: top;
+                color: #2a3a2a !important;
+                border-bottom: 1px solid #d5e0d5 !important;
+            }
+            
+            .story-table tr:nth-child(even) {
+                background: #f8faf8 !important;
+            }
+            
+            .story-table tr {
+                page-break-inside: avoid !important;
+            }
+            
+            /* 9つの物語後のテキスト */
+            .story-closing {
+                font-size: 9pt;
+                font-weight: 500;
+                color: #2a3a2a !important;
+                margin-top: 8pt;
+                padding: 8pt 10pt;
+                background: #f5f5f5 !important;
+                border-radius: 6pt;
+            }
+            
+            .stage-title {
+                font-size: 7.5pt;
+                font-weight: 700;
+                color: #1a5a3a !important;
+                margin-bottom: 1pt !important;
+            }
+            
+            .stage-subtitle {
+                font-size: 6pt;
+                font-weight: 400;
+                color: #666 !important;
+            }
+            
+            .tech-tag {
+                display: inline-block;
+                font-size: 5.5pt;
+                font-weight: 600;
+                padding: 1px 3px;
+                background: #1a5a3a !important;
+                color: white !important;
+                border-radius: 2pt;
+                margin-right: 2px;
+                margin-bottom: 1px;
+            }
+            
+            .story-closing {
+                font-size: 8pt !important;
+                margin-top: 2mm !important;
+                padding: 5pt 8pt !important;
+            }
+            
+            /* ===== ボックス類 ===== */
+            .intro-box {
+                page-break-inside: avoid;
+                margin: 4mm 0;
+                padding: 10pt 14pt;
+                background: linear-gradient(135deg, #f5f8f5 0%, #faf5f5 100%) !important;
+                border-left: 4px solid #1a5a3a !important;
+                border-radius: 0 8pt 8pt 0;
+            }
+            
+            .intro-box p {
+                font-size: 9pt;
+                font-style: italic;
+                color: #3a5a4a !important;
+                margin-bottom: 2mm;
+                line-height: 1.7;
+            }
+            
+            .highlight-box {
+                page-break-inside: avoid;
+                margin: 4mm 0;
+                padding: 10pt 14pt;
+                background: linear-gradient(135deg, rgba(196, 30, 58, 0.08) 0%, rgba(26, 90, 58, 0.08) 100%) !important;
+                border-radius: 8pt;
+                border: 1px solid rgba(26, 90, 58, 0.2) !important;
+            }
+            
+            .highlight-box p {
+                font-size: 9pt;
+                font-weight: 400;
+                color: #2a3a2a !important;
+                margin-bottom: 2mm;
+                line-height: 1.65;
+            }
+            
+            .forest-data {
+                page-break-inside: avoid;
+                margin: 4mm 0;
+                padding: 12pt 14pt;
+                background: #f5f8f5 !important;
+                border-radius: 8pt;
+                border: 1px solid #c5d5c5 !important;
+            }
+            
+            .forest-data h4 {
+                font-size: 9.5pt;
+                color: #1a5a3a !important;
+                margin-bottom: 8pt;
+                margin-top: 0;
+            }
+            
+            .forest-data ul {
+                padding-left: 0;
+                list-style: none;
+            }
+            
+            .forest-data li {
+                font-size: 8.5pt;
+                padding: 5pt 0;
+                border-bottom: 1px dashed #d5e0d5 !important;
+                color: #2a3a2a !important;
+            }
+            
+            .forest-data li:last-child {
+                border-bottom: none;
+            }
+            
+            .tree-info {
+                page-break-inside: avoid;
+                gap: 8px;
+                margin: 4mm 0;
+            }
+            
+            .tree-item {
+                font-size: 8.5pt;
+                font-weight: 400;
+                padding: 6pt 10pt;
+                background: white !important;
+                border-left: 3px solid #1a5a3a !important;
+                border-radius: 4pt;
+            }
+            
+            .tree-item strong {
+                font-size: 9pt;
+                font-weight: 700;
+                color: #0d3d24 !important;
+            }
+            
+            /* 塗装情報 - 横並び表示を維持 */
+            .paint-info {
+                display: flex !important;
+                flex-wrap: nowrap !important;
+                gap: 10px;
+                margin: 4mm 0;
+                page-break-inside: avoid;
+            }
+            
+            .paint-item {
+                flex: 1;
+                padding: 8pt 12pt;
+                border-left: 4px solid;
+                background: #fafafa !important;
+                border-radius: 4pt;
+            }
+            
+            .paint-red { border-left-color: #c41e3a !important; }
+            .paint-green { border-left-color: #1a5a3a !important; }
+            .paint-natural { border-left-color: #d4a574 !important; }
+            
+            .paint-item strong {
+                display: block;
+                font-size: 8pt;
+                font-weight: 500;
+                color: #444 !important;
+                margin-bottom: 2pt;
+            }
+            
+            .paint-item span {
+                font-size: 10pt;
+                font-weight: 700;
+            }
+            
+            /* 組み立て図と手順 - 横並びを維持 */
+            .assembly-diagram {
+                display: flex !important;
+                justify-content: space-around;
+                align-items: flex-end;
+                page-break-inside: avoid;
+                page-break-after: avoid;
+                margin: 4mm 0;
+                padding: 10pt;
+                background: #f8f8f8 !important;
+                border-radius: 6pt;
+            }
+            
+            .assembly-step {
+                flex: 1;
+                text-align: center;
+            }
+            
+            .assembly-step svg {
+                width: 55px;
+                height: 75px;
+                margin-bottom: 5pt;
+            }
+            
+            .assembly-step p {
+                font-size: 7.5pt;
+                font-weight: 400;
+                color: #333 !important;
+                line-height: 1.35;
+            }
+            
+            .assembly-step p strong {
+                font-weight: 700;
+                color: #1a1a1a !important;
+            }
+            
+            .tree-steps {
+                page-break-inside: avoid;
+                padding: 8pt 12pt;
+                background: #f8faf8 !important;
+                border-radius: 6pt;
+                border: 1px solid #c5d5c5 !important;
+            }
+            
+            .tree-steps ol {
+                padding-left: 20pt;
+            }
+            
+            .tree-steps li {
+                font-size: 9pt;
+                margin-bottom: 4pt;
+                line-height: 1.5;
+            }
+            
+            .caution-box {
+                font-size: 8.5pt;
+                font-weight: 400;
+                padding: 8pt 12pt;
+                page-break-inside: avoid;
+                background: #fff8e8 !important;
+                border: 1px solid #e8c060 !important;
+                border-radius: 4pt;
+            }
+            
+            .caution-box strong {
+                color: #a06020 !important;
+                font-weight: 700;
+            }
+            
+            /* インフォグラフィック */
+            .infographic {
+                page-break-inside: avoid;
+                margin: 2mm 0;
+                padding: 8pt;
+                background: linear-gradient(180deg, #f0f7f4 0%, #e8f4f8 50%, #f5f8f5 100%) !important;
+                border-radius: 10pt;
+                border: 1px solid #d0e0d8 !important;
+            }
+            
+            /* 水のインフォグラフィック - 1ページ目で最大化 */
+            .water-infographic {
+                margin: 5mm 0 !important;
+                padding: 12pt !important;
+            }
+            
+            .water-infographic svg {
+                max-width: 100% !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+            
+            .water-infographic p {
+                font-size: 8pt !important;
+                margin-top: 3mm !important;
+                margin-bottom: 0 !important;
+                line-height: 1.6 !important;
+            }
+            
+            /* すべての要素がはみ出さないようにする */
+            div, section, article, aside, header, footer, main, nav {
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+            
+            img {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+            
+            .infographic {
+                max-width: 100% !important;
+                overflow: hidden !important;
+            }
+            
+            .infographic svg {
+                max-width: 100% !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+            
+            /* SVGのmax-widthを強制上書き */
+            .water-svg, .carbon-svg, .circulation-svg {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+            
+            svg[style*="max-width"] {
+                max-width: 100% !important;
+            }
+            
+            /* テーブルやリストのはみ出し防止 */
+            table {
+                max-width: 100% !important;
+                table-layout: fixed !important;
+            }
+            
+            ul, ol {
+                padding-left: 1.5em !important;
+            }
+            
+            .infographic p {
+                font-size: 8.5pt;
+                font-weight: 400;
+                color: #4a6a5a !important;
+                margin-top: 3mm;
+                margin-bottom: 0;
+                line-height: 1.5;
+            }
+            
+            /* デジタルボックス */
+            .digital-box {
+                padding: 10pt 14pt;
+                page-break-inside: avoid;
+                background: linear-gradient(135deg, #f0f5f8 0%, #f5f8f5 100%) !important;
+                border: 1px solid #b0c5d0 !important;
+                border-radius: 6pt;
+            }
+            
+            .digital-box h4 {
+                color: #2a5080 !important;
+                font-weight: 600;
+            }
+            
+            .tool-flow {
+                font-size: 9pt;
+                gap: 8px;
+            }
+            
+            .tool-item {
+                padding: 5pt 12pt;
+                font-size: 9pt;
+                font-weight: 500;
+                background: white !important;
+                border: 1px solid #a0b5c0 !important;
+                border-radius: 12pt;
+            }
+            
+            .tool-arrow {
+                color: #c41e3a !important;
+                font-weight: 700;
+            }
+            
+            /* aboutビジョン */
+            .about-vision {
+                page-break-inside: avoid;
+                margin: 4mm 0;
+                padding: 10pt 14pt;
+                background: #f5f8f5 !important;
+                border-left: 4px solid #1a5a3a !important;
+                font-style: italic;
+                font-size: 9.5pt;
+                line-height: 1.7;
+            }
+            
+            /* おわりにセクション */
+            .ending-box {
+                padding: 15pt 18pt !important;
+                margin: 5mm 0 !important;
+                page-break-inside: avoid;
+                background: linear-gradient(135deg, rgba(196, 30, 58, 0.06) 0%, rgba(26, 90, 58, 0.1) 100%) !important;
+                border-radius: 10pt;
+            }
+            
+            .ending-box p {
+                font-size: 10pt !important;
+                font-weight: 400;
+                color: #2a3a2a !important;
+                line-height: 1.8 !important;
+                text-align: center;
+                margin-bottom: 3mm !important;
+            }
+            
+            .ending-message {
+                font-family: 'Hiragino Mincho ProN', serif;
+                font-size: 12pt !important;
+                font-weight: 500;
+                color: #1a5a3a !important;
+                margin-top: 8pt !important;
+            }
+            
+            .credit {
+                margin-top: 6mm;
+                padding-top: 6pt;
+                border-top: 1px solid #d5e0d5 !important;
+                font-size: 8pt;
+                font-weight: 400;
+                color: #6a7a6a !important;
+                page-break-inside: avoid;
+            }
+            
+            .credit strong {
+                font-weight: 500;
+                color: #4a5a4a !important;
+            }
+            
+            /* ページ分割制御 - 見出し後は分割しない */
+            h2, h3, h4 {
+                page-break-after: avoid;
+            }
+            
+            /* 見出し + 次の要素をセットに */
+            h2 + p,
+            h2 + .intro-box,
+            h2 + .highlight-box,
+            h3 + p,
+            h3 + .highlight-box,
+            h3 + .forest-data,
+            h3 + .digital-box,
+            h4 + p,
+            h4 + .tree-info {
+                page-break-before: avoid;
+            }
+            
+            /* QRコードセクション */
+            .experience-section .digital-box img[alt="QRコード"] {
+                width: 130px !important;
+                height: 130px !important;
+            }
+            
+            /* 9つのデザイン画像 */
+            .experience-section img[alt="唐松キューブ 9つのデザインパターン"] {
+                max-width: 260px !important;
+                width: 260px !important;
+                margin: 8mm auto 4mm auto !important;
+                display: block !important;
+            }
+            
+            /* 画像キャプション */
+            .experience-section .image-caption {
+                text-align: center !important;
+                font-size: 9pt !important;
+                font-weight: 600 !important;
+                color: #3a5a3a !important;
+                margin-top: 3mm !important;
+            }
+            
+            /* セクション単位の分割制御クラス */
+            .section-block {
+                page-break-inside: avoid;
+            }
+            
+            .page-break-before {
+                page-break-before: always;
+            }
+            
+            .no-break {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="christmas-icon">🎄</div>
+    
+    <h1>森が育む、いのちの循環</h1>
+    <p class="subtitle">い･ろ･は･すが生まれる岩手の森とデジタルデザイン</p>
+    
+    <div class="workshop-info">
+        <strong>開催日:</strong> 2025年12月20日（土）13:00 - 15:00<br>
+        <strong>主催:</strong> 株式会社ユニバース／みちのくコカ･コーラボトリング株式会社<br>
+        <strong>ワークショップ提供:</strong> ima Design Lab｜松森木工所<br>
+        <strong>会場:</strong> みちのくコカ･コーラボトリング 花巻工場 2F PR室
+    </div>
+    
+    <p class="formula">Forest &times; Design &times; Craft = Gift from Nature</p>
+    
+    <hr>
+    
+    <!-- はじめに -->
+    <div class="section-block">
+        <h2>はじめに &mdash; 今日の体験について</h2>
+        
+        <div class="intro-box">
+            <p>今日は、岩手の森から届いた「贈りもの」を、皆さんの手で完成させていただきます。</p>
+            <p>木の香り、手触り、そしてデジタル技術が描いた物語&mdash;五感で感じながら、世界にひとつだけの作品をお持ち帰りいただけます。</p>
+        </div>
+        
+        <h3>今日つくるもの</h3>
+        <ul>
+            <li><strong>クリスマスツリー</strong>：岩手県産アカマツ合板をレーザーカットしたキットを、自然塗料で塗装し、組み立てます</li>
+            <li><strong>唐松キューブ</strong>：盛岡市産カラマツに彫刻された「森の物語」を、サンドペーパーで磨いてクリア塗装で仕上げます</li>
+        </ul>
+    </div>
+    
+    <hr>
+    
+    <!-- 水と森の関係 -->
+    <h2>水と森の関係</h2>
+    
+    <!-- い･ろ･は･す製品画像と説明の横並びレイアウト -->
+    <div class="product-intro" style="display: flex; align-items: flex-start; gap: 10px; margin: 5px 0;">
+        <div style="flex: 0 0 auto;">
+            <img src="24_ILHS_OU_540P.png" alt="い･ろ･は･す 奥羽山脈の天然水" style="width: 55px; height: auto; display: block;">
+            <p style="font-size: 6px; color: #2a7a4a; text-align: center; margin-top: 3px; font-weight: bold; white-space: nowrap; line-height: 1.2;">い･ろ･は･す<br>奥羽山脈の天然水</p>
+        </div>
+        <div style="flex: 1;">
+            <h3 style="margin-top: 0; margin-bottom: 8px;">岩手の森が育む「い･ろ･は･す」</h3>
+            <p style="margin-bottom: 10px;">皆さんが今日お越しの<strong style="color: #1a5a3a;">花巻工場</strong>では、奥羽山脈の豊かな森が長い年月をかけて育んだ<strong style="color: #2a7090;">地下水</strong>を汲み上げ、「い･ろ･は･す&nbsp;奥羽山脈の天然水」を製造しています。</p>
+            <p style="margin-bottom: 0;">「い･ろ･は･す」は、<strong style="color: #00a050;">100%リサイクルペットボトル</strong>を使用し、森の恵みを届けながら環境にも配慮した製品です。森を守ることは、この清らかな水を守ることにもつながっています。</p>
+        </div>
+    </div>
+    
+    <h3>森は「天然の浄水システム」</h3>
+    <p>雨や雪は、森の木々の葉に受け止められ、ゆっくりと地面に染み込んでいきます。落ち葉が積もった土壌は、スポンジのように水を蓄えながら、何十年もかけてろ過し、やがて地下水として蓄えられます。奥羽山脈に広がる岩手の森は、まさに「天然の浄水システム」として、私たちの暮らしを静かに支えています。</p>
+    
+    <div class="highlight-box">
+        <p>森があるからこそ、清らかな水が生まれる&mdash;森を守り、育て、適切に使うことは、私たちの暮らしの根っこを守ることにつながっています。</p>
+    </div>
+    
+    <!-- 森と水の循環インフォグラフィック（完全再設計） -->
+    <div class="infographic water-infographic" style="margin: 12px 0; padding: 12px; background: linear-gradient(180deg, #f0f7f4 0%, #e8f4f8 50%, #f5f8f5 100%); border-radius: 8px; text-align: center; border: 1px solid #d0e0d8;">
+        <svg viewBox="0 0 520 230" width="100%" height="auto" class="water-svg" style="margin: 0 auto; display: block;">
+            
+            <!-- ===== 背景の山々 ===== -->
+            <polygon points="0,180 70,90 140,180" fill="#3a7a5a" opacity="0.12"/>
+            <polygon points="50,180 140,70 230,180" fill="#2a6a4a" opacity="0.18"/>
+            <polygon points="120,180 200,80 280,180" fill="#1a5a3a" opacity="0.2"/>
+            
+            <!-- ===== 雲と雨（上部） ===== -->
+            <g transform="translate(60, 8)">
+                <ellipse cx="50" cy="20" rx="35" ry="16" fill="#b8d4e8"/>
+                <ellipse cx="80" cy="16" rx="28" ry="13" fill="#c8e0f0"/>
+                <ellipse cx="25" cy="18" rx="22" ry="12" fill="#c8e0f0"/>
+                <text x="115" y="22" text-anchor="start" font-size="10" fill="#4a8aaa" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">雨</text>
+                <!-- 雨粒 -->
+                <line x1="30" y1="34" x2="26" y2="54" stroke="#6aabcc" stroke-width="2" stroke-linecap="round"/>
+                <line x1="50" y1="36" x2="46" y2="58" stroke="#6aabcc" stroke-width="2" stroke-linecap="round"/>
+                <line x1="70" y1="34" x2="66" y2="54" stroke="#6aabcc" stroke-width="2" stroke-linecap="round"/>
+                <line x1="90" y1="32" x2="86" y2="50" stroke="#6aabcc" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            
+            <!-- ===== 森エリア（左側） ===== -->
+            <g transform="translate(30, 95)">
+                <!-- 木1 -->
+                <polygon points="0,55 15,10 30,55" fill="#2a7a4a"/>
+                <polygon points="4,46 15,18 26,46" fill="#3a8a5a"/>
+                <rect x="11" y="55" width="8" height="22" fill="#7a5a3a"/>
+            </g>
+            <g transform="translate(75, 75)">
+                <!-- 木2（大） -->
+                <polygon points="0,75 22,5 44,75" fill="#1a6a3a"/>
+                <polygon points="6,62 22,15 38,62" fill="#2a7a4a"/>
+                <polygon points="10,52 22,25 34,52" fill="#3a8a5a"/>
+                <rect x="17" y="75" width="10" height="28" fill="#6a4a2a"/>
+            </g>
+            <g transform="translate(135, 100)">
+                <!-- 木3 -->
+                <polygon points="0,50 13,12 26,50" fill="#2a7a4a"/>
+                <polygon points="4,40 13,18 22,40" fill="#3a8a5a"/>
+                <rect x="9" y="50" width="8" height="18" fill="#7a5a3a"/>
+            </g>
+            <g transform="translate(175, 85)">
+                <!-- 木4 -->
+                <polygon points="0,65 17,8 34,65" fill="#1a6a3a"/>
+                <polygon points="5,52 17,16 29,52" fill="#2a7a4a"/>
+                <rect x="12" y="65" width="10" height="22" fill="#6a4a2a"/>
+            </g>
+            
+            <!-- 森ラベル -->
+            <rect x="75" y="172" width="60" height="20" rx="10" fill="#2a7a4a"/>
+            <text x="105" y="186" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">森</text>
+            
+            <!-- ===== 地下水層（下部・拡張） ===== -->
+            <rect x="60" y="200" width="320" height="22" rx="3" fill="#4a90b0" opacity="0.18"/>
+            <text x="160" y="215" text-anchor="middle" font-size="9" fill="#4a7a90" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">地下水</text>
+            
+            <!-- 地下浸透の矢印 -->
+            <path d="M130,195 L140,202" stroke="#4a90b0" stroke-width="2" stroke-dasharray="4,2"/>
+            <polygon points="138,200 145,206 142,198" fill="#4a90b0"/>
+            
+            <!-- ===== い･ろ･は･す商品画像（右上）- 実際のボトル写真を使用 ===== -->
+            <image x="395" y="30" width="55" height="130" href="24_ILHS_OU_540P.png" preserveAspectRatio="xMidYMid meet"/>
+            
+            <!-- い･ろ･は･すラベル（ボトルの下） -->
+            <g transform="translate(422, 145)">
+                <rect x="-40" y="0" width="80" height="22" rx="11" fill="#00a050"/>
+                <text x="0" y="15" text-anchor="middle" font-size="11" fill="#fff" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">い･ろ･は･す</text>
+            </g>
+            
+            <!-- 地下水からい･ろ･は･すへの矢印（汲み上げ・ボトリング） -->
+            <path d="M280,205 Q310,185 340,165 Q360,150 375,125" stroke="#00a050" stroke-width="2.5" fill="none"/>
+            <polygon points="372,129 380,119 368,122" fill="#00a050"/>
+            <!-- 「汲み上げ・ボトリング」ラベルを矢印の上部に配置（矢印と被らない位置） -->
+            <rect x="255" y="195" width="80" height="14" rx="4" fill="#fff" opacity="0.95"/>
+            <text x="295" y="206" text-anchor="middle" font-size="8" fill="#00a050" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">汲み上げ・ボトリング</text>
+            
+            <!-- ===== 川と海（下部・別ルート） ===== -->
+            <!-- 川の流れ（森から海へ） -->
+            <path d="M220,178 Q280,188 350,200 Q400,208 450,215" 
+                  stroke="#5aA0C0" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <!-- 「川」を森の右下に配置（他と重ならない位置） -->
+            <rect x="225" y="162" width="20" height="12" rx="3" fill="white" opacity="0.9"/>
+            <text x="235" y="171" text-anchor="middle" font-size="9" fill="#3a7a9a" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">川</text>
+            
+            <!-- 海（右下・いろはすとは別の場所） -->
+            <ellipse cx="470" cy="215" rx="35" ry="14" fill="#4a90b0" opacity="0.35"/>
+            <ellipse cx="465" cy="218" rx="28" ry="10" fill="#5aA0C0" opacity="0.4"/>
+            <text x="470" y="218" text-anchor="middle" font-size="9" fill="#3a7090" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">海</text>
+            
+            <!-- 蒸発の矢印（海から雲へ - 柔らかい曲線でいろはすを大きく避ける） -->
+            <path d="M490,205 C505,150 500,80 460,40 C420,10 280,5 110,18" 
+                  stroke="#a0c8e0" stroke-width="1.5" stroke-dasharray="6,4" fill="none" opacity="0.45"/>
+            <text x="500" y="130" font-size="10" fill="#4a8aaa" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">蒸発</text>
+            
+        </svg>
+        <p style="font-size: 8px; color: #4a6a5a; margin-top: 8px; margin-bottom: 0; line-height: 1.5;">奥羽山脈の森は「天然の浄水システム」&mdash; 雨を受け止め、土壌でろ過し、地下水として蓄え、花巻工場で「い･ろ･は･す」として私たちの元へ届きます</p>
+    </div>
+    
+    <div class="iwate-section">
+    <h3 class="section-title" style="border-left: none; padding-left: 0;">岩手県 &mdash; 本州一の「森林県」</h3>
+    <p>国土の約7割を森林が占める日本。その中でも岩手県は、県土の約8割（約77%）が森林に覆われた、本州で最も森林面積の大きい県です。北上山地から奥羽山脈まで広がる豊かな森は、清流を生み、多様な生き物を育み、そして私たちに木材という恵みを届けてくれています。</p>
+    
+    <div class="forest-data">
+        <h4>🌲 岩手の森のこと</h4>
+        <ul>
+            <li><strong>森林面積:</strong> 約117万ヘクタール（本州最大）</li>
+            <li><strong>森林率:</strong> 約77%（全国平均は約67%）</li>
+            <li><strong>特徴:</strong> 針葉樹（スギ、アカマツ、カラマツ）と広葉樹（ナラ、クリ、ケヤキ）がバランスよく生育</li>
+            <li><strong>人工林:</strong> 約48万ヘクタール（森林の約4割）。戦後に植林され、今まさに利用期を迎えています</li>
+        </ul>
+    </div>
+    
+    <h4>今日使う木の紹介</h4>
+    <div class="tree-info" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="tree-item">
+            <strong>アカマツ（赤松）</strong><br>
+            岩手の県木「ナンブアカマツ」。重硬で強度が高く、加工性に優れています。寺社仏閣や家具に使われます。今日のクリスマスツリーに使用しています。
+        </div>
+        <div class="tree-item">
+            <strong>カラマツ（唐松）</strong><br>
+            やや重硬で強度が高い針葉樹。加工技術の発達により、建築・家具・外構材として活用が広がっています。今日のキューブに使用しています。
+        </div>
+    </div>
+    
+    <div class="section-block">
+        <h3>木を使うことの意味</h3>
+        <p>森を健康に保つには、木を適度に伐る「間伐」が欠かせません。間伐をしないと、木々が密集して光が届かず、細く弱い木ばかりになってしまいます。</p>
+        <p>間伐された木を私たちが使うことは、単なる「消費」ではないように思います。それは、<strong>森の手入れを支え、林業に携わる方々の仕事を支え、地域経済を循環させ、新たな木が育つ余地をつくる</strong>こと。「植える、育てる、使う、また植える」という森の循環に、私たちも参加することになるのではないでしょうか。</p>
+        
+    </div>
+    
+    <!-- カーボンニュートラル インフォグラフィック -->
+    <div class="infographic carbon-infographic" style="margin: 8px 0; padding: 8px 10px; background: linear-gradient(135deg, #f5f8f5 0%, #f0f5f0 100%); border-radius: 8px; border: 1px solid #d5e5d5;">
+        <p style="font-size: 9px; font-weight: 600; color: #2a5a3a; text-align: center; margin-bottom: 6px;">木材と「カーボンニュートラル」</p>
+        <svg viewBox="0 0 480 140" width="100%" height="auto" class="carbon-svg" style="margin: 0 auto; display: block;">
+            <!-- Step 1: 成長中の木がCO2を吸収 -->
+            <g transform="translate(15, 8)">
+                <!-- 木 -->
+                <polygon points="25,52 37,12 49,52" fill="#3a8a5a"/>
+                <polygon points="28,45 37,18 46,45" fill="#4a9a6a"/>
+                <rect x="33" y="52" width="8" height="12" fill="#7a5a3a"/>
+                <!-- CO2矢印（下向き） -->
+                <text x="5" y="18" font-size="8" fill="#6a9a7a" font-weight="bold" font-family="Arial, sans-serif">CO2</text>
+                <path d="M20,20 L28,32" stroke="#6a9a7a" stroke-width="1.5" fill="none"/>
+                <polygon points="26,29 30,36 28,28" fill="#6a9a7a"/>
+                <!-- ラベル -->
+                <text x="37" y="76" text-anchor="middle" font-size="7" fill="#4a6a4a" font-family="Hiragino Kaku Gothic ProN, sans-serif">成長時に吸収</text>
+            </g>
+            
+            <!-- 矢印1 -->
+            <path d="M90,42 L115,42" stroke="#8aa88a" stroke-width="2" fill="none"/>
+            <polygon points="113,38 122,42 113,46" fill="#8aa88a"/>
+            
+            <!-- Step 2: 木材として炭素を固定 -->
+            <g transform="translate(130, 12)">
+                <!-- 家具（椅子） -->
+                <rect x="15" y="22" width="32" height="5" rx="1" fill="#c4a060"/>
+                <rect x="17" y="27" width="5" height="20" rx="0.5" fill="#c4a060"/>
+                <rect x="40" y="27" width="5" height="20" rx="0.5" fill="#c4a060"/>
+                <rect x="15" y="12" width="5" height="35" rx="0.5" fill="#c4a060"/>
+                <!-- 炭素固定の表現 -->
+                <text x="31" y="8" text-anchor="middle" font-size="7" fill="#8a7a5a" font-weight="bold" font-family="Arial, sans-serif">CO2</text>
+                <ellipse cx="31" cy="32" rx="18" ry="10" fill="none" stroke="#8a7a5a" stroke-width="1" stroke-dasharray="3,2"/>
+                <!-- ラベル -->
+                <text x="31" y="62" text-anchor="middle" font-size="7" fill="#4a6a4a" font-family="Hiragino Kaku Gothic ProN, sans-serif">使用中は固定</text>
+            </g>
+            
+            <!-- 矢印2 -->
+            <path d="M208,42 L233,42" stroke="#8aa88a" stroke-width="2" fill="none"/>
+            <polygon points="231,38 240,42 231,46" fill="#8aa88a"/>
+            
+            <!-- Step 3: 燃焼しても吸収分のみ放出 -->
+            <g transform="translate(248, 8)">
+                <!-- 炎 -->
+                <ellipse cx="28" cy="42" rx="14" ry="10" fill="#f0d080" opacity="0.5"/>
+                <path d="M28,52 Q22,40 28,25 Q34,40 28,52" fill="#e8a050"/>
+                <path d="M22,50 Q18,42 24,32 Q28,42 22,50" fill="#f0c070"/>
+                <!-- CO2放出（上向き） -->
+                <text x="50" y="18" font-size="8" fill="#9a8a6a" font-weight="bold" font-family="Arial, sans-serif">CO2</text>
+                <path d="M35,28 L48,18" stroke="#9a8a6a" stroke-width="1.5" fill="none"/>
+                <polygon points="46,20 52,14 48,24" fill="#9a8a6a"/>
+                <!-- ラベル -->
+                <text x="28" y="70" text-anchor="middle" font-size="7" fill="#4a6a4a" font-family="Hiragino Kaku Gothic ProN, sans-serif">燃焼時に放出</text>
+            </g>
+            
+            <!-- イコール -->
+            <g transform="translate(328, 35)">
+                <line x1="0" y1="5" x2="18" y2="5" stroke="#5a7a5a" stroke-width="2.5"/>
+                <line x1="0" y1="13" x2="18" y2="13" stroke="#5a7a5a" stroke-width="2.5"/>
+            </g>
+            
+            <!-- Step 4: プラスマイナスゼロ -->
+            <g transform="translate(360, 8)">
+                <!-- 地球 -->
+                <circle cx="45" cy="32" r="25" fill="#a0c8e0" opacity="0.3"/>
+                <ellipse cx="45" cy="32" rx="25" ry="25" fill="none" stroke="#5a9aba" stroke-width="1.2"/>
+                <ellipse cx="45" cy="32" rx="9" ry="25" fill="none" stroke="#5a9aba" stroke-width="0.6"/>
+                <path d="M20,32 L70,32" stroke="#5a9aba" stroke-width="0.6" fill="none"/>
+                <!-- 緑の陸地 -->
+                <ellipse cx="36" cy="26" rx="10" ry="6" fill="#6a9a6a" opacity="0.6"/>
+                <ellipse cx="54" cy="38" rx="8" ry="5" fill="#6a9a6a" opacity="0.6"/>
+                <!-- ±0 -->
+                <text x="45" y="68" text-anchor="middle" font-size="10" fill="#2a6a3a" font-weight="bold" font-family="Arial, sans-serif">&plusmn;0</text>
+                <!-- ラベル -->
+                <text x="45" y="82" text-anchor="middle" font-size="7" fill="#2a6a3a" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">カーボンニュートラル</text>
+            </g>
+            
+            <!-- 排出量と吸収量の概念図 -->
+            <g transform="translate(0, 98)">
+                <!-- 背景枠（中央揃え: viewBox幅480の中央=240, 枠幅350なので x=65から） -->
+                <rect x="65" y="0" width="350" height="38" rx="5" fill="#f0f5f0" stroke="#c5d5c5" stroke-width="1"/>
+                
+                <!-- 排出量（枠内で中央配置） -->
+                <g transform="translate(75, 0)">
+                    <rect x="0" y="8" width="80" height="22" rx="3" fill="#e8d0c0" stroke="#c0a080" stroke-width="1"/>
+                    <text x="40" y="23" text-anchor="middle" font-size="8" fill="#8a6a4a" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">CO2 排出量</text>
+                </g>
+                
+                <!-- マイナス記号 -->
+                <text x="170" y="24" text-anchor="middle" font-size="14" fill="#5a7a5a" font-weight="bold" font-family="Arial, sans-serif">−</text>
+                
+                <!-- 吸収量 -->
+                <g transform="translate(185, 0)">
+                    <rect x="0" y="8" width="95" height="22" rx="3" fill="#c8e0c8" stroke="#8ab08a" stroke-width="1"/>
+                    <text x="47" y="23" text-anchor="middle" font-size="8" fill="#3a6a3a" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">森林の吸収量</text>
+                </g>
+                
+                <!-- イコール -->
+                <text x="295" y="24" text-anchor="middle" font-size="14" fill="#5a7a5a" font-weight="bold" font-family="Arial, sans-serif">=</text>
+                
+                <!-- ゼロ -->
+                <g transform="translate(310, 0)">
+                    <circle cx="30" cy="19" r="14" fill="#d0e8f0" stroke="#5a9aba" stroke-width="1.5"/>
+                    <text x="30" y="23" text-anchor="middle" font-size="12" fill="#2a6a6a" font-weight="bold" font-family="Arial, sans-serif">0</text>
+                </g>
+            </g>
+        </svg>
+        <p style="font-size: 8px; color: #5a7a5a; text-align: center; margin-top: 8px; margin-bottom: 0; line-height: 1.6;">
+            「カーボンニュートラル」とは、温室効果ガスの<strong style="color: #4a6a4a;">排出量</strong>から、植林・森林管理などによる<strong style="color: #3a7a3a;">吸収量</strong>を差し引いて、<strong style="color: #2a6a6a;">全体としてゼロ</strong>にすること。<br/>
+            木は成長時にCO2を吸収し、木材として使われる間は炭素を固定。燃やしても吸収した分だけを放出するので、大気中のCO2は増えません。
+        </p>
+    </div>
+    
+    <!-- 森と街をつなぐ循環インフォグラフィック（改良版） -->
+    <div class="infographic circulation-infographic" style="margin: 8px 0; padding: 8px 10px; background: linear-gradient(135deg, #fafcfa 0%, #f8faf8 100%); border-radius: 10px; text-align: center; border: 1px solid #e0e8e0;">
+        <svg viewBox="0 -30 500 250" width="100%" height="auto" class="circulation-svg" style="margin: 0 auto; display: block;">
+            
+            <!-- ===== 左側：森エリア ===== -->
+            <g transform="translate(15, 55)">
+                <!-- 背景の山 -->
+                <polygon points="0,85 40,25 80,85" fill="#3a7a5a" opacity="0.1"/>
+                <polygon points="25,85 65,15 105,85" fill="#2a6a4a" opacity="0.15"/>
+                
+                <!-- 木々（丁寧に描画） -->
+                <g transform="translate(15, 35)">
+                    <polygon points="0,38 9,5 18,38" fill="#3a8a5a"/>
+                    <polygon points="2,32 9,10 16,32" fill="#4a9a6a"/>
+                    <rect x="6" y="38" width="6" height="12" fill="#7a5a3a"/>
+                </g>
+                <g transform="translate(38, 22)">
+                    <polygon points="0,50 14,3 28,50" fill="#2a7a4a"/>
+                    <polygon points="3,42 14,10 25,42" fill="#3a8a5a"/>
+                    <polygon points="5,35 14,16 23,35" fill="#4a9a6a"/>
+                    <rect x="10" y="50" width="8" height="16" fill="#6a4a2a"/>
+                </g>
+                <g transform="translate(70, 38)">
+                    <polygon points="0,35 8,6 16,35" fill="#3a8a5a"/>
+                    <polygon points="2,28 8,12 14,28" fill="#4a9a6a"/>
+                    <rect x="5" y="35" width="6" height="10" fill="#7a5a3a"/>
+                </g>
+                
+                <!-- 光合成表現：CO2吸収 & O2放出 -->
+                <g opacity="0.85" transform="translate(0, -5)">
+                    <!-- CO2吸収（下向き矢印） -->
+                    <text x="18" y="8" font-size="7" fill="#7a9a8a" font-family="Arial, sans-serif" font-weight="bold">CO2</text>
+                    <path d="M28,10 L35,20" stroke="#7a9a8a" stroke-width="1.5" fill="none"/>
+                    <polygon points="33,18 37,22 35,16" fill="#7a9a8a"/>
+                    
+                    <!-- O2放出（上向き矢印） -->
+                    <text x="62" y="5" font-size="7" fill="#5aA0C0" font-family="Arial, sans-serif" font-weight="bold">O2</text>
+                    <path d="M60,18 L65,8" stroke="#5aA0C0" stroke-width="1.5" fill="none"/>
+                    <polygon points="63,10 67,5 67,12" fill="#5aA0C0"/>
+                </g>
+                
+                <!-- 森ラベル -->
+                <rect x="22" y="92" width="55" height="18" rx="9" fill="#2a7a4a"/>
+                <text x="50" y="104" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">森</text>
+            </g>
+            
+            <!-- ===== 中央：プロダクト・空間 ===== -->
+            <g transform="translate(165, 45)">
+                <!-- 背景ボックス -->
+                <rect x="0" y="0" width="150" height="105" rx="8" fill="#fffdf8" stroke="#e8ddd0" stroke-width="1.5"/>
+                
+                <!-- 上部ラベル -->
+                <text x="75" y="16" text-anchor="middle" font-size="7" fill="#8a7a6a" font-family="Hiragino Kaku Gothic ProN, sans-serif">プロダクト・空間／インテリア</text>
+                
+                <!-- 木工プロダクト（小物・椅子） -->
+                <g transform="translate(15, 30)">
+                    <!-- 椅子 -->
+                    <rect x="0" y="6" width="12" height="2" rx="0.5" fill="#c4a060"/>
+                    <rect x="1" y="8" width="2" height="8" rx="0.5" fill="#c4a060"/>
+                    <rect x="9" y="8" width="2" height="8" rx="0.5" fill="#c4a060"/>
+                    <rect x="0" y="0" width="2" height="14" rx="0.5" fill="#c4a060"/>
+                    <!-- 小物（キューブ） -->
+                    <rect x="16" y="10" width="6" height="6" rx="1" fill="#d4a574"/>
+                    <text x="12" y="25" text-anchor="middle" font-size="5" fill="#8a7a6a" font-family="Hiragino Kaku Gothic ProN, sans-serif">木工プロダクト</text>
+                </g>
+                
+                <!-- 空間／インテリア（壁面・テーブル） -->
+                <g transform="translate(50, 25)">
+                    <!-- 壁面パネル -->
+                    <rect x="0" y="0" width="40" height="20" rx="1" fill="#f5f0e8" stroke="#d0c0a0" stroke-width="0.5"/>
+                    <rect x="2" y="2" width="36" height="16" fill="none" stroke="#e0d0b0" stroke-width="0.5" stroke-dasharray="1,1"/>
+                    <!-- テーブル -->
+                    <rect x="5" y="12" width="30" height="3" rx="1" fill="#d4a574"/>
+                    <rect x="8" y="15" width="3" height="8" fill="#d4a574"/>
+                    <rect x="29" y="15" width="3" height="8" fill="#d4a574"/>
+                    <text x="20" y="30" text-anchor="middle" font-size="5" fill="#8a7a6a" font-family="Hiragino Kaku Gothic ProN, sans-serif">空間／インテリア</text>
+                </g>
+                
+                <!-- ワークショップ（人と体験） -->
+                <g transform="translate(100, 25)">
+                    <!-- テーブル -->
+                    <rect x="0" y="10" width="28" height="3" fill="#d4a574"/>
+                    <rect x="2" y="13" width="2" height="7" fill="#d4a574"/>
+                    <rect x="24" y="13" width="2" height="7" fill="#d4a574"/>
+                    <!-- 人 -->
+                    <circle cx="14" cy="5" r="4" fill="#6a8a6a"/>
+                    <path d="M6,16 Q14,10 22,16" stroke="#6a8a6a" stroke-width="5" fill="none"/>
+                    <text x="14" y="30" text-anchor="middle" font-size="5" fill="#8a7a6a" font-family="Hiragino Kaku Gothic ProN, sans-serif">ワークショップ</text>
+                </g>
+                
+                <!-- 下段アイコン群 -->
+                <!-- レーザー加工アイコン -->
+                <g transform="translate(15, 62)">
+                    <rect x="0" y="0" width="26" height="18" rx="2" fill="#f0f0f0" stroke="#ccc" stroke-width="0.6"/>
+                    <line x1="13" y1="3" x2="13" y2="14" stroke="#c41e3a" stroke-width="1.2"/>
+                    <rect x="4" y="11" width="18" height="5" rx="1" fill="#d4a574"/>
+                    <text x="13" y="27" text-anchor="middle" font-size="4.5" fill="#8a7a6a" font-family="Hiragino Kaku Gothic ProN, sans-serif">レーザー加工</text>
+                </g>
+                
+                <!-- キューブアイコン -->
+                <g transform="translate(55, 60)">
+                    <rect x="0" y="4" width="18" height="18" rx="1" fill="#d4a574" stroke="#b09060" stroke-width="0.5"/>
+                    <rect x="2" y="6" width="14" height="14" fill="none" stroke="#9a8050" stroke-width="0.3"/>
+                    <text x="9" y="30" text-anchor="middle" font-size="4.5" fill="#8a7a6a" font-family="Hiragino Kaku Gothic ProN, sans-serif">キューブ</text>
+                </g>
+                
+                <!-- ツリーアイコン -->
+                <g transform="translate(88, 58)">
+                    <polygon points="12,0 0,20 24,20" fill="#2a7a4a"/>
+                    <rect x="9" y="20" width="6" height="6" fill="#7a5a3a"/>
+                    <text x="12" y="34" text-anchor="middle" font-size="4.5" fill="#8a7a6a" font-family="Hiragino Kaku Gothic ProN, sans-serif">ツリー</text>
+                </g>
+                
+                <!-- NC加工アイコン -->
+                <g transform="translate(120, 62)">
+                    <rect x="0" y="0" width="18" height="16" rx="2" fill="#e8e8e8" stroke="#aaa" stroke-width="0.6"/>
+                    <rect x="3" y="3" width="12" height="10" rx="1" fill="#d4d4d4"/>
+                    <circle cx="9" cy="8" r="3" fill="none" stroke="#666" stroke-width="0.8"/>
+                    <text x="9" y="25" text-anchor="middle" font-size="4.5" fill="#8a7a6a" font-family="Hiragino Kaku Gothic ProN, sans-serif">NC加工</text>
+                </g>
+                
+                <!-- メインラベル -->
+                <rect x="15" y="82" width="120" height="18" rx="9" fill="#c4a060"/>
+                <text x="75" y="94" text-anchor="middle" font-size="9" fill="#fff" font-weight="bold" font-family="Arial, sans-serif">ima Design Lab</text>
+            </g>
+            
+            <!-- ===== 右側：街・人 ===== -->
+            <g transform="translate(365, 45)">
+                <!-- ビル群 -->
+                <rect x="10" y="35" width="20" height="55" rx="1" fill="#7a9aaa" opacity="0.7"/>
+                <rect x="13" y="40" width="5" height="5" rx="0.5" fill="#d8ecf4"/>
+                <rect x="13" y="48" width="5" height="5" rx="0.5" fill="#fff"/>
+                <rect x="13" y="56" width="5" height="5" rx="0.5" fill="#d8ecf4"/>
+                <rect x="13" y="64" width="5" height="5" rx="0.5" fill="#fff"/>
+                <rect x="21" y="40" width="5" height="5" rx="0.5" fill="#fff"/>
+                <rect x="21" y="48" width="5" height="5" rx="0.5" fill="#d8ecf4"/>
+                <rect x="21" y="56" width="5" height="5" rx="0.5" fill="#fff"/>
+                <rect x="21" y="64" width="5" height="5" rx="0.5" fill="#d8ecf4"/>
+                
+                <rect x="35" y="20" width="28" height="70" rx="1" fill="#6a8a9a" opacity="0.7"/>
+                <rect x="39" y="26" width="6" height="6" rx="0.5" fill="#d8ecf4"/>
+                <rect x="39" y="36" width="6" height="6" rx="0.5" fill="#fff"/>
+                <rect x="39" y="46" width="6" height="6" rx="0.5" fill="#d8ecf4"/>
+                <rect x="39" y="56" width="6" height="6" rx="0.5" fill="#fff"/>
+                <rect x="39" y="66" width="6" height="6" rx="0.5" fill="#d8ecf4"/>
+                <rect x="53" y="26" width="6" height="6" rx="0.5" fill="#fff"/>
+                <rect x="53" y="36" width="6" height="6" rx="0.5" fill="#d8ecf4"/>
+                <rect x="53" y="46" width="6" height="6" rx="0.5" fill="#fff"/>
+                <rect x="53" y="56" width="6" height="6" rx="0.5" fill="#d8ecf4"/>
+                <rect x="53" y="66" width="6" height="6" rx="0.5" fill="#fff"/>
+                
+                <rect x="68" y="42" width="18" height="48" rx="1" fill="#8aaab8" opacity="0.7"/>
+                <rect x="71" y="48" width="5" height="5" rx="0.5" fill="#d8ecf4"/>
+                <rect x="71" y="57" width="5" height="5" rx="0.5" fill="#fff"/>
+                <rect x="71" y="66" width="5" height="5" rx="0.5" fill="#d8ecf4"/>
+                <rect x="71" y="75" width="5" height="5" rx="0.5" fill="#fff"/>
+                <rect x="79" y="48" width="5" height="5" rx="0.5" fill="#fff"/>
+                <rect x="79" y="57" width="5" height="5" rx="0.5" fill="#d8ecf4"/>
+                <rect x="79" y="66" width="5" height="5" rx="0.5" fill="#fff"/>
+                <rect x="79" y="75" width="5" height="5" rx="0.5" fill="#d8ecf4"/>
+                
+                <!-- 家（右端） -->
+                <g transform="translate(92, 60)">
+                    <polygon points="12,0 0,12 24,12" fill="#8ab0c0"/>
+                    <rect x="2" y="12" width="20" height="18" fill="#a0c0d0"/>
+                    <rect x="8" y="18" width="8" height="12" fill="#7090a0"/>
+                </g>
+                
+                <!-- 人々 -->
+                <g transform="translate(20, 95)">
+                    <circle cx="0" cy="0" r="4" fill="#5a7080"/>
+                    <ellipse cx="0" cy="12" rx="5" ry="7" fill="#5a7080"/>
+                </g>
+                <g transform="translate(48, 95)">
+                    <circle cx="0" cy="0" r="4" fill="#7a8a95"/>
+                    <ellipse cx="0" cy="12" rx="5" ry="7" fill="#7a8a95"/>
+                </g>
+                <g transform="translate(75, 97)">
+                    <circle cx="0" cy="0" r="3.5" fill="#6a7a88"/>
+                    <ellipse cx="0" cy="10" rx="4" ry="6" fill="#6a7a88"/>
+                </g>
+                
+                <!-- 街・人ラベル -->
+                <rect x="22" y="118" width="55" height="18" rx="9" fill="#5a8aa8"/>
+                <text x="50" y="130" text-anchor="middle" font-size="10" fill="#fff" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">街・人</text>
+            </g>
+            
+            <!-- ===== 双方向矢印：森 ↔ プロダクト ===== -->
+            <!-- 右向き（森の恵み） -->
+            <path d="M115,100 L160,100" stroke="#3a8a5a" stroke-width="2" fill="none"/>
+            <polygon points="158,96 168,100 158,104" fill="#3a8a5a"/>
+            <!-- 左向き -->
+            <path d="M160,112 L115,112" stroke="#d4a090" stroke-width="2" fill="none"/>
+            <polygon points="117,108 107,112 117,116" fill="#d4a090"/>
+            
+            <!-- ===== 双方向矢印：プロダクト ↔ 街 ===== -->
+            <!-- 右向き -->
+            <path d="M320,100 L360,100" stroke="#c4a060" stroke-width="2" fill="none"/>
+            <polygon points="358,96 368,100 358,104" fill="#c4a060"/>
+            <!-- 左向き -->
+            <path d="M360,112 L320,112" stroke="#d4a090" stroke-width="2" fill="none"/>
+            <polygon points="322,108 312,112 322,116" fill="#d4a090"/>
+            
+            <!-- ===== 上部の大循環（想い・対価） ===== -->
+            <!-- カーブを調整し、上に見切れないように -->
+            <path d="M425,65 C395,20 315,0 240,0 C165,0 85,20 55,65" 
+                  stroke="#d4a090" stroke-width="2.5" fill="none" stroke-dasharray="5,3" stroke-linecap="round"/>
+            
+            <!-- 循環ラベル -->
+            <g transform="translate(215, -8)">
+                <rect x="0" y="0" width="60" height="16" rx="8" fill="#f8e8e0" stroke="#d4a090" stroke-width="1"/>
+                <text x="30" y="11" text-anchor="middle" font-size="8" fill="#b08070" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">想い・対価</text>
+            </g>
+            
+            <!-- 循環上の人アイコン -->
+            <g transform="translate(330, 18)" opacity="0.9">
+                <circle cx="0" cy="0" r="4" fill="#d4a090"/>
+                <ellipse cx="0" cy="10" rx="4" ry="6" fill="#d4a090"/>
+            </g>
+            <g transform="translate(150, 18)" opacity="0.9">
+                <circle cx="0" cy="0" r="4" fill="#d4a090"/>
+                <ellipse cx="0" cy="10" rx="4" ry="6" fill="#d4a090"/>
+            </g>
+            
+            <!-- ===== 下部の大循環（森の恵み） ===== -->
+            <path d="M55,160 C85,195 165,205 240,205 C315,205 395,195 425,160" 
+                  stroke="#3a8a5a" stroke-width="2.5" fill="none" stroke-dasharray="5,3" stroke-linecap="round" opacity="0.6"/>
+            
+            <!-- 下部ラベル -->
+            <g transform="translate(205, 195)">
+                <rect x="0" y="0" width="80" height="16" rx="8" fill="#e8f4e8" stroke="#3a8a5a" stroke-width="1"/>
+                <text x="40" y="11" text-anchor="middle" font-size="8" fill="#3a7a5a" font-weight="bold" font-family="Hiragino Kaku Gothic ProN, sans-serif">森の恵みの循環</text>
+            </g>
+        </svg>
+        <p style="font-size: 9px; color: #5a6a5a; margin-top: 10px; margin-bottom: 0; line-height: 1.6; text-align: center;">
+            森 &harr; プロダクト・空間／インテリア &harr; 街・人<br>
+            <span style="color: #8a7a6a;">森の恵みがさまざまな形で届き、想いと対価がともなって循環する</span>
+        </p>
+    </div>
+    </div><!-- /iwate-section -->
+    
+    <hr class="section-divider">
+    
+    <!-- スマホ体験セクション - 3ページ目から開始 -->
+    <div class="experience-section">
+    <h2 class="section-title">📱 まずは体験してみよう</h2>
+    
+    <p style="margin-bottom: 12px;">森と水の関係がわかったところで、今日のワークショップで何をするか、実際に触れてみましょう。</p>
+    
+    <div class="digital-box" style="text-align: center; padding: 12px;">
+        <p style="font-size: 11px; text-align: left; margin-bottom: 10px;"><strong>スマートフォンでQRコードを読み取ってください。</strong><br>唐松の一生を描いた「9つの物語」を、パラメータを自由に操作しながら体験できます。</p>
+        
+        <div style="display: flex; align-items: center; justify-content: center; gap: 25px; margin: 15px 0; flex-wrap: wrap;">
+            <div style="background: white; padding: 12px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANgAAADYCAMAAAC+/t3fAAABCFBMVEX////////////////////////////////////////////////////////////////////////////////////////////////////////////////////o6OhbXFz19fVoaWoREhMXGBn8/Pw0NTYTFBXl5eWAgIHk5eUICQrNzc3u7u4cHR6BgoIdHR75+flvb3AKCwzU1NQfICHMzc22trYQERJaW1u+v7/f39/Z2dmzs7RJSkrJyckGBwhdXl6Sk5NnZ2j39/ctLi/a2toSExQjJCXi4uI1NTZLTE3x8fHj4+ODhISNjY3v7+/7+/unp6hDQ0QiIyQCAwQoKSpOT0+4uLn///+v5qgYAAAAHXRSTlMAEjxwp9Xz9depchZq6etsGCixKqlYVgafoQ7V6csF7AAAAAAJcEhZcwAADsQAAA7EAZUrDhsAAArrSURBVHic3V1pdxVFEJ1gIkhYspFAAu4LGFkUlEVFwAUUUeGB8///iXl5i/2mpmrureq2E++HnLGnurqukOJWd83pphFYOvHW8srb7XHByVPvnD6xJGl0sHrmbO1IXTh3fs2itb5RO8AANjbVP62t2rEFsbzay+tC7bgyYFvS2rlYO6gsuLTT4bW7UjukTNjbXeR1uXZA2XA5ZbazVzucjFhJ/jZeqh1MVlyc89quHUpmXJj9+1U7kOyY/nu2XDuO7Ng65LVZO4wCWB8TO876UMPGAa+12kEUwcFv2fnaMRTBmaY5VzuGIjjbLNUOoRCaE7UjKITmdO0ICqF5R3nx95vXIxOvXv7159z6jxe/P9ef0xGJ1GbRkouhQ+xU7/Bvv9oeJ3j2dBbbL6PRzz9pz+lID6/EZsGSjKFL7GTvMORzNPrxycT8xfg/HmvP6YhEarNgScbQJdY7+jfmczR6NLH/ffz8g/acjkikNqklGwNE7A3q9PXE/vnPo9HD77XndEQitUkt2RggYgO/swmmE356/MM8cvmcjkikNoklHQNCbD7nu28fSNy/d/fhzOBBOk3mNy0f2nkyEgNE7JuvtVXv3O5xKvOblg/tPBmJYQ6TmOqzbb/6UjqV+U3Lh3aejMQwh0XsO2vdW9KpzG9aPrTzZCSGOSxi31pOH0inMr9p+dDOk5EY5rCI9U6wbGR+0/KhnScjMcwAEZtrtlSbLdjYmZBVjL4YaGKLmm2uzVIbOxOyitEXA0+so9lm2iy1sTMhqxh9MdDEhGZ7JG3sTMgqRl8MNDGh2V5LGzsTsorRFwNNTGq2Hqd2JmQVoy8GlpjwuTA+kBU19Wjb+2IoQUzLipp6tO2PEDEtK2rq0bY/QsS0rKipR9v+CBHTsqKmHm37I0RMzYqaerTt/xtir4TTm9Iprg/t8UgMLLGXXZ83pA2uD+3xSAw0sb+6Tq9LG1wf2uORGGhifz5b9PnFvrTB9aE9HomBJtY+/XHB5+c9Nrg+tMcjMfDE2ieP5lrtxvX9XhtcH9rjkRhwYveTkclu3s1k5JrmFM57dt0disEmdq/33RRXtf9beN6z6+5IDK1N7K7l9DPNKZ737Lo7EkNrE3t4R/f56SeaUzzv2XV3JIZ2YCf49leqz49HmlM879l1dySGIWKjL2/1Trr62Scj3Smc9+y6OxSDRkxqsxTXkudpjrLPoF3PdAwIMaHNNEw1m30G7XtmY4CICW2mYarZ7DNo3zMbA0Ssq800zDSbfQbte2ZjgIh1tJnqc6bZ7DNo3zMbA0Ys1WYaEs02cAbte2ZjwIiN0XP0m6A3F42hZTz2bSQGm5gPWpZj3waRn5iW5di3QeQnpmU59m0Q+YmpWY58G0R+YnqWI9/GoBBDemyQHkUkB0Zqbf1cu58Y0mOD9CgiOTBSaxtZtJ8Y0mOD9CgiOTBSaxtZtJ8Y0mOD9CgiOTBSaxtZtJ8Y0mOD9CgiOTBSaxtZVEkeSI8N0qOI5MBIra1nUTgryrfyWXuLZDn4bFpdCyHmy4faWyTL4WfT2loQMV8+1N4iWQ4/m9bWgoj58qH2Fsly+Nm0thZEzJcPtbdIlsPPprW1IGLOfKi9RbIcfDatrgURSxHpt2F7ufFZQ33gw8Qi/TZsLzc+a7DWHiYW6bdhe7nxWYO19jCxSL8N28uNzxqstYeJRfpt2F5ufNZgrQ0kj0i/DdvLjc8aqrXJChpXfZqNb61yWpFVfZqNb62CWpFVfZqNb62CWpFVfZqNb62CWpFVfZqNb62SWpFVfZqNb62CWlEbt+tlVkOS378YQLWiNm7Xy6yGZL9/CRHDNZtPVSJraf5DxHDN5lOVyFqa/xAxXLP5VCWyluY/RIzQbD5Viayl+dcRqKARm/gJix0PqxUX/LjOTeJd3Li2dBLznZvEu7hxbekk5js3iXdx49rSScx3bhLv4sa1pZOY89wk3MVNaMs+ABW0HInsJWqr4DuQkaxYbi9RWwXfgQxlxXJ7idoq+A5kKCuW20vUVsF3IENZsdxeorYKvgMZy4rl9hK1VfAdyFBWnICtkeVczScLtta2ibE1spyr+RwkMjgrdNrC1shyruYTIWPPCp22sDWynKv5RMjYs0KnLWyNLOdqPhEy9qzYaQtbI8u5mk8WfGcjWUGzajD1wK6ivcV8chU0qwZTD+wq2lvQJ1dBs2ow9cCuor0FfXIVNKsGUw/sKtpb0CdXQbNqMPXArqK9BX2SFTSrBlMP7CraW8xngfZ05MREs8S7H+NZkQVyYqJZ4t2PGbIiC+TERLPEux8zZEUWyImJZol3P2bIiiyQExPNEu9+zJEVWSAnJpol3v0Y6sxhn+O7gpFTmEVY+4rsc3xXMHIKAxHTcpf9HN8VjJzCQMS03GU/x3cFI6cwEDEtd9nP8V3ByCkMREzNXfZzfFcwcgqzCLIzB99XlHPlOK79mNp5Aq4zB99XlHPlOK79qNoZJebbV5Rz5Tiu/ajaGSXm21eUc+U4rv2o2hkl5ttXlHPlOK79qNoZJebcV5Rz5Tiu/ZjaeQLgtEU+s2/TkVw/I8TwahfXeLl+hojh1S6u8XL9DBHDq11c4+X6GSKGV7u4xsv1M0SMqHZxjZfrZ4gYDqRGZm2kfyZD5iGG1MisjfRPZcg8xJAambWR/qkMmYcYUiOzNtI/lSHzEENqZNZG+qcyZKbkgdTIrI30z2RIlVjkfr0xkLpb2ifjH13/8IP33yM8QMRi9+u1WN0t7dPx6+MV3sU9YMRi9+u1WN0t7dPxDw9X2Ic9QMSC9+u1WN0t7dPxDw4XuAJ7gIgF79drsbpb2qfj74/9v8Q9QMSC9+uNgdTd0j4Zf+/dA15XCA8IsXncnvv12L4aNdftXzE8DMEk5rpfj+2rYbUiwqodIOa6X4/tq2G14jCnQ1jEfPfrsX01rFYcYjSFRcx3vx7bV8NqxSFGUyA3FPRDtWH7alitiAEiht6vh3Qb4ooRr8SdxOD79ZBuQ1wx4pW4lxh8vx7SbYgrRrwSdxLD79dDug1xxYhX4k5i+P16SLchrhjxStxJjLhfD+k2xBUjXon7iAle+h1/Er5zk0gnT15ivv3AEp08mYn59gNLdPJkJubbDyzRyZOZmG8/sEQnT2Zizv3AEp08ODHnHX/peOR7QPbsGyfmu+OvTcYj3wOyZ98EMd8df20yHvkekD37Joj57vhrk/HI94Ds2TdBzHfHX5uMR74HZM++GWK+O/7S8cj3gOzZ9wwWMeJ+PW+vdRe2SoyftkyI4ffruXutO7BVYobTlknQd60YFu7Xc/dad2CrxAynLZOg8fv13L3WHdgqMcNpyzRVwPfruXutO7BVYobTllkShO/X8/Zad2GrxPhpi/OOP98XK3hnjj2CEPPd8ef7YgU/bbFHIGK+O/58X6zgpy32CETMd8ef74sV/LTFHukSe7t32HXHn++LFfy0xR7pElvpH3fd8ef7YgU/bbFHOsSW9Xfu+/WOApq3akdQCM2J2hEUQrNUO4JCaJqztUMognNNc6Z2DEVwvmlWa8dQBGtN02zUDqIANg54Neu1oyiAzTGxZqt2GNmxfMjrf/hbtjoh1lyoHUhmbDczXKwdSlZcmvNqdhSNfyyxt/MvsWb3cu1wsuHybpNid692QJmwssjr4G/jpdohZcHFnUZgu3ZQGXBB0hr/e2ZU08cCW6u9vA6weZx148a6RmuMtfPnagfowtkznT+tfwCT6NzoEYYPIgAAAABJRU5ErkJggg==" width="130" height="130" alt="QRコード" style="display: block;">
+            </div>
+            <div style="text-align: left; font-size: 11px; max-width: 300px;">
+                <p style="margin-bottom: 10px;"><strong>🎚️ スライダーを動かして</strong><br>「成長度」「有機性」「時間軸」を調整すると、デザインが変化します</p>
+                <p style="margin-bottom: 10px;"><strong>🎨 9つのステージから選んで</strong><br>気に入ったデザインをタップしてください</p>
+                <p style="margin-bottom: 0;"><strong>💾「カード保存」ボタンで</strong><br>デザインとストーリーが記された画像を、スマホに保存できます</p>
+            </div>
+        </div>
+        
+        <div class="highlight-box" style="text-align: left; margin-top: 15px;">
+            <p style="font-size: 10px; margin: 0;"><strong>📝 ご案内:</strong> 本日のキューブは、時間の都合により事前にデザインを調整してレーザー刻印したものをご用意しています。アプリでは「もし自分でパラメータを選んだら、どんなデザインになるか」を体験していただけます。お気に入りのデザインは、ぜひカード保存してお持ち帰りください！</p>
+        </div>
+    </div>
+    
+    <div style="text-align: center; margin: 10px 0 8px 0;">
+        <img src="karamatsu-cycle-1764344980917.png" alt="唐松キューブ 9つのデザインパターン" style="max-width: 220px; width: 220px; height: auto; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <p class="image-caption" style="font-size: 9px; color: #2a5a3a; margin-top: 6px; font-weight: 600;">唐松の一生を描いた9つのデザインパターン</p>
+    </div>
+    
+    </div><!-- /experience-section -->
+    
+    <hr class="section-divider">
+    
+    <!-- デジタルデザインの魔法 - 4ページ目から開始 -->
+    <div class="digital-section">
+    <h2 class="section-title">デジタルデザインの魔法</h2>
+    
+    <h3>パラメトリックデザインとは？</h3>
+    <p>従来のデザインは「形を描く」ことでした。パラメトリックデザインは<strong>「ルールを設計する」</strong>ことです。</p>
+    <p>たとえば、今日のツリーに使われている雪の結晶。自然界では、気温や湿度という「パラメータ（変数）」によって、ひとつとして同じ形のない結晶が生まれます。同じように、コンピュータ上で「成長度」「有機性」「時間軸」といったパラメータを設定すると、ルールに従って無数のバリエーションが自動生成されます。</p>
+    
+    <div class="highlight-box">
+        <p><strong>従来のデザイン:</strong> 「固定された形」を描く<br>
+        <strong>パラメトリックデザイン:</strong> 「形を生み出すルール（アルゴリズム）」を設計する</p>
+    </div>
+    
+    <h3>3つのパラメータ &mdash; パラレルワールドを選ぶコンパス</h3>
+    <p>今回のキューブデザインでは、3つのパラメータ（変数）を調整することで、無限のバリエーションが生まれます。まるで「パラレルワールドを選ぶコンパス」のようなものです。</p>
+    
+    <div class="forest-data">
+        <ul>
+            <li><strong>📊 成長の度合い (growth):</strong> 木の成長度合いを変えます。複雑さ、密度、サイズに影響します。<br>&rarr; 「若々しい木」と「老木」、どちらの物語を描きますか？</li>
+            <li><strong>🌿 有機性 (organic):</strong> 揺らぎやランダムネスの度合いを変えます。<br>&rarr; 「整然とした森」と「野性的な森」、どちらを想像しますか？</li>
+            <li><strong>⏳ 時間軸 (weight):</strong> 過去・現在・未来のどの時点を強調するかを変えます。<br>&rarr; 「種子の記憶」「今の成長」「未来への旅立ち」、どこに焦点を当てますか？</li>
+        </ul>
+    </div>
+    
+    <p style="font-size: 11px; color: #555;">同じルールでも、パラメータ次第で無限のバリエーションが生まれる&mdash;これがパラメトリックデザインの魔法です。</p>
+    
+    <h3>AIとの共創 &mdash; 唐松キューブができるまで</h3>
+    <p>今回の「唐松キューブ」は、人間とAIが対話しながら生み出しました。デザイナーがアイデアや意図を言葉で伝え、AIがそれをプログラムコードとして形にし、何度も対話を重ねながらデザインを磨いていく&mdash;まさに「共創」のプロセスです。</p>
+    
+    <div class="digital-box">
+        <h4>制作の流れ</h4>
+        <div class="tool-flow">
+            <span class="tool-item">アイデア（人間）</span>
+            <span class="tool-arrow">&rarr;</span>
+            <span class="tool-item">Claude（AI対話）</span>
+            <span class="tool-arrow">&rarr;</span>
+            <span class="tool-item">Cursor（コード編集）</span>
+            <span class="tool-arrow">&rarr;</span>
+            <span class="tool-item">GitHub（管理）</span>
+            <span class="tool-arrow">&rarr;</span>
+            <span class="tool-item">レーザー加工</span>
+        </div>
+        <p style="font-size: 11px; text-align: center; margin-top: 10px;">人間が「意図」を伝え、AIが「可能性」を広げる。新しいものづくりの形が生まれつつあります。</p>
+    </div>
+    
+    </div><!-- /digital-section -->
+    
+    <hr class="section-divider">
+    
+    <!-- 唐松キューブ：9つの物語 -->
+    <div class="story-section" style="page-break-inside: avoid;">
+        <h2 class="section-title" style="margin-bottom: 3px;">唐松キューブ &mdash; 9つの物語</h2>
+        <p style="margin-bottom: 8px; font-size: 11px;">45mm角の小さなキューブには、唐松の80年の一生が刻まれています。それぞれのステージには、自然界に隠された数学的なルール（アルゴリズム）が使われています。</p>
+        <table class="story-table" style="margin-top: 0;">
+        <thead>
+            <tr>
+                <th style="width: 18%;">ステージ</th>
+                <th style="width: 30%;">物語の情景</th>
+                <th style="width: 52%;">使われている魔法（アルゴリズム）</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <span class="stage-title">1. 種子</span>
+                    <span class="stage-subtitle">はじまりの形態</span>
+                </td>
+                <td>盛岡の冬の夜空の下、雪に覆われた大地で、唐松の種子が静かに未来を待つ。凍てつく土の中に、すべての可能性が凝縮されている。</td>
+                <td>
+                    <span class="tech-tag">黄金角137.5&deg;</span>
+                    <span class="tech-tag">フィボナッチ</span>
+                    <span class="tech-tag">DNA螺旋</span>
+                    <span class="tech-tag">フラクタル</span><br>
+                    自然界で最も効率的な配置パターンである黄金角（137.5&deg;）&mdash;ヒマワリの種が美しく並ぶように、限られた空間で最大限の構造を実現するルール。それは<strong>38億年の生命進化が見つけた最適解</strong>です。黄金比&phi;（1.618...）は、宇宙の美の法則そのものです。
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="stage-title">2. 芽</span>
+                    <span class="stage-subtitle">光への突破</span>
+                </td>
+                <td>地中の暗闇から、光を求めて突き抜ける爆発的なエネルギー。根は複雑に絡み合いながら土壌を保持し、芽は重力に逆らって上昇する。生命の意志がそこにある。</td>
+                <td>
+                    <span class="tech-tag">L-system</span>
+                    <span class="tech-tag">Perlinノイズ</span>
+                    <span class="tech-tag">ベジェ曲線</span><br>
+                    L-system（リンデンマイヤーシステム）は、<strong>植物の成長をシミュレートする文法</strong>。「F &rarr; F[+F][-F]」のような単純なルールの再帰的な繰り返しから、木の枝や血管のような複雑な構造を生み出します。これは「創発」&mdash;部分の総和を超えた全体が現れる瞬間です。
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="stage-title">3. 風</span>
+                    <span class="stage-subtitle">見えない力の流れ</span>
+                </td>
+                <td>北上盆地を吹き抜ける風が、若木の枝を揺らし、森全体が呼吸する。目には見えないが、確かに存在する力&mdash;それを感じる能力を、私たちは持っている。</td>
+                <td>
+                    <span class="tech-tag">Perlinノイズフロー</span>
+                    <span class="tech-tag">パーティクル1000個</span><br>
+                    ケン・パーリンが発明したノイズ関数は、ランダムでありながら連続的で自然な揺らぎを生成します。各パーティクルがPerlinノイズから取得した角度に従って移動することで、<strong>目に見えない風の流れを1000個以上の粒子で可視化</strong>。雲、炎、水&mdash;流体シミュレーションによって、私たちは「見えないものを見る」力を手に入れました。
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="stage-title">4. 成長</span>
+                    <span class="stage-subtitle">時を刻む年輪</span>
+                </td>
+                <td>春夏秋冬、80年分の気候が樹皮に刻まれていく。豊作の年は太く、冷害の年は細く&mdash;一本の木は気候を記憶する生きた記録装置だ。</td>
+                <td>
+                    <span class="tech-tag">フーリエ級数</span>
+                    <span class="tech-tag">同心円波動</span>
+                    <span class="tech-tag">周期関数</span><br>
+                    ジョゼフ・フーリエが発見した「波の重ね合わせ」の原理。<strong>複雑な波形も、単純な正弦波（サイン波）の和として表現できる</strong>&mdash;これは音楽、光、そして時間そのものを記述する数学です。実際の気候データに基づく周期関数を重ね合わせることで、リアルな年輪パターンを生成。年輪は、<strong>時間を空間に変換した「データの物質化」</strong>とも言えます。
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="stage-title">5. 変容</span>
+                    <span class="stage-subtitle">Transformation</span>
+                </td>
+                <td>伐採。それは死ではなく、森の生命から、人の暮らしを支える素材（マテリアル）への「役割の変容」です。エネルギーは失われず、形を変えて受け継がれていく&mdash;役割のバトンタッチのようですね。</td>
+                <td>
+                    <span class="tech-tag">エネルギーフロー</span>
+                    <span class="tech-tag">幾何学グリッド</span>
+                    <span class="tech-tag">フーリエ級数</span><br>
+                    森から街へ、生命エネルギーが移動する瞬間。<strong>直線的なグリッドは人間の理性と秩序を、有機的な流れは自然の力を表します</strong>。二つの世界が出会う瞬間です。フーリエ級数により、複数周波数の波を重ね合わせて針葉の細かな波を表現。森と都市をつなぐ生命パルスの伝播。
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="stage-title">6. 加工</span>
+                    <span class="stage-subtitle">デジタルと手の対話</span>
+                </td>
+                <td>職人の手で、家具や道具に生まれ変わる。CNCルーターの精密な軌跡と、手鉋の温かな揺らぎ。<strong>グリッドシステム vs ランダムウォーク</strong>&mdash;デジタルの完璧さと、手仕事の不完全な美しさが共存する。</td>
+                <td>
+                    <span class="tech-tag">ボロノイ図</span>
+                    <span class="tech-tag">Delaunay三角形</span>
+                    <span class="tech-tag">CNCツールパス</span><br>
+                    ボロノイ図は、<strong>空間を「最も近い点」で分割する幾何学パターン</strong>。細胞、キリンの模様、領土の境界線&mdash;自然も社会も、この原理で空間を分け合っています。数学は、自然界に潜む秩序を明らかにします。デジタルファブリケーションの本質は、「デザインデータ &rarr; 工作機械の動作」への変換。このステージでは、人とマシンの協働を表現。
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="stage-title">7. 再発見</span>
+                    <span class="stage-subtitle">Rediscovery</span>
+                </td>
+                <td>家具にならなかった小さな木片たち。しかしそこにも年輪は宿り、80年の記憶が刻まれている。捨てられるのではなく、新たな価値として再構成されるのを待っている。</td>
+                <td>
+                    <span class="tech-tag">重力シミュレーション</span>
+                    <span class="tech-tag">黄金角螺旋</span>
+                    <span class="tech-tag">ベジェ曲線</span><br>
+                    重力に従って舞い落ちる軌跡は、放物線（ベジェ曲線）を描きます。<strong>ガリレオが発見した法則&mdash;すべての物体は等しく落下する</strong>。端材も、完成品も、等しく価値を持つという思想がここにあります。`scatterAmount = sin((weight - 0.33) &times; &pi;)` により、時間を通じた「拡散 &rarr; 最大散乱 &rarr; 収束」のサイクルを表現。
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="stage-title">8. 再生</span>
+                    <span class="stage-subtitle">循環の起点</span>
+                </td>
+                <td>端材から養分が流れ、土へ還り、新しい種子が生まれる準備が整う。死は新しい生命の母。ここに「循環」の本質がある。</td>
+                <td>
+                    <span class="tech-tag">菌糸ネットワーク</span>
+                    <span class="tech-tag">養分フロー</span>
+                    <span class="tech-tag">Stage 1の再現</span><br>
+                    森の地下に広がる<strong>菌糸ネットワーク（Mycelial Network）</strong>は、森の「インターネット」です。分解者は破壊者ではなく、<strong>生命の循環を支える協力者</strong>。Stage 8は Stage 1の種子パターン（Phyllotaxis、DNA螺旋）を中心に再現し、終わりが新しい始まりであることを表現。永遠の循環を数学的に記述します。
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <span class="stage-title">9. 未来</span>
+                    <span class="stage-subtitle">無限の循環</span>
+                </td>
+                <td>種子が宇宙へ、銀河へ。螺旋を描きながら広がる無限の可能性。オウムガイの殻、銀河の腕、台風の渦&mdash;すべてが同じ形。ミクロとマクロ、過去と未来がひとつにつながる。</td>
+                <td>
+                    <span class="tech-tag">対数螺旋</span>
+                    <span class="tech-tag">黄金比&phi;</span>
+                    <span class="tech-tag">自己相似形</span><br>
+                    対数螺旋（Logarithmic Spiral）`r = e^(0.18&theta;/&phi;)`&mdash;それは成長しても形を変えない、<strong>永遠の美の象徴</strong>です。オウムガイ、銀河、台風、DNAの二重螺旋&mdash;スケールが変わっても同じパターンが現れる「自己相似形（フラクタル）」。黄金比（&phi; = 1.618...）は、ヒマワリの種の配置、オウムガイの殻、そして銀河の渦巻きにも現れる普遍的比率。<strong>ミクロ（種子）とマクロ（銀河）を同じ数学法則で表現し、スケールを超えた生命の本質</strong>を示します。これは宇宙が語る、永遠の生命サイクルの物語です。
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <p class="story-closing" style="font-size: 12px; text-align: center; color: #333; margin-top: 15px; padding: 10px; background: #f5f5f5; border-radius: 6px;">本日は、この中から<strong>お好きな2つ</strong>を選んで、ツルツルに磨いて塗装して、お持ち帰りいただけます。</p>
+    </div>
+    
+    <hr class="section-divider">
+    
+    <!-- クリスマスツリーの作り方 -->
+    <div class="tree-making-section">
+    <h2 class="section-title">🎄 クリスマスツリーの作り方</h2>
+    
+    <h3>使用する材料</h3>
+    <ul>
+        <li><strong>木材:</strong> 岩手県産アカマツ プレミアム合板（6mm厚）</li>
+        <li><strong>塗料:</strong> (株)シオン製 自然塗料（岩手県盛岡市）</li>
+    </ul>
+    
+    <h3>塗装について</h3>
+    <p>組み立てる<strong>前</strong>に、塗装を行います：</p>
+    <ol style="margin: 8px 0 12px 20px; font-size: 12px; line-height: 1.8;">
+        <li>サンドペーパーで木肌をスベスベに整えます</li>
+        <li>メラミンスポンジに塗料を含ませ、木に塗ります</li>
+        <li>ウエスで拭き取ります</li>
+        <li>組み立てます</li>
+    </ol>
+    <div class="paint-info">
+        <div class="paint-item paint-red">
+            <strong>土台（ベース円 2枚）</strong>
+            <span style="color: #c41e3a;">赤</span>
+        </div>
+        <div class="paint-item paint-green">
+            <strong>フレーク・柱・リング</strong>
+            <span style="color: #1a5a3a;">緑</span>
+        </div>
+        <div class="paint-item paint-natural">
+            <strong>星</strong>
+            <span style="color: #8b6914;">クリアオイル（木の色を活かす）</span>
+        </div>
+    </div>
+    
+    <div class="section-block">
+        <h3>組み立て手順</h3>
+        
+        <!-- 組み立て図（SVG） -->
+        <div class="assembly-diagram">
+        <div class="assembly-step">
+            <svg width="60" height="90" viewBox="0 0 60 90">
+                <ellipse cx="30" cy="80" rx="28" ry="8" fill="#c41e3a" opacity="0.8"/>
+                <ellipse cx="30" cy="70" rx="20" ry="6" fill="#c41e3a"/>
+            </svg>
+            <p><strong>Step 1</strong><br>土台をつくる</p>
+        </div>
+        <div class="assembly-step">
+            <svg width="60" height="90" viewBox="0 0 60 90">
+                <ellipse cx="30" cy="80" rx="28" ry="8" fill="#c41e3a" opacity="0.8"/>
+                <ellipse cx="30" cy="70" rx="20" ry="6" fill="#c41e3a"/>
+                <rect x="27" y="15" width="6" height="55" fill="#1a5a3a"/>
+            </svg>
+            <p><strong>Step 2</strong><br>柱を立てる</p>
+        </div>
+        <div class="assembly-step">
+            <svg width="80" height="90" viewBox="0 0 80 90">
+                <rect x="37" y="15" width="6" height="55" fill="#1a5a3a"/>
+                <ellipse cx="40" cy="65" rx="28" ry="4" fill="#1a5a3a" opacity="0.9"/>
+                <ellipse cx="40" cy="60" rx="4" ry="1.5" fill="#1a5a3a" stroke="#fff" stroke-width="0.5"/>
+                <ellipse cx="40" cy="57" rx="4" ry="1.5" fill="#1a5a3a" stroke="#fff" stroke-width="0.5"/>
+                <ellipse cx="40" cy="54" rx="4" ry="1.5" fill="#1a5a3a" stroke="#fff" stroke-width="0.5"/>
+                <ellipse cx="40" cy="51" rx="4" ry="1.5" fill="#1a5a3a" stroke="#fff" stroke-width="0.5"/>
+                <ellipse cx="40" cy="48" rx="22" ry="3" fill="#1a5a3a" opacity="0.9"/>
+            </svg>
+            <p><strong>Step 3</strong><br>フレーク+リング&times;4<br>を繰り返す</p>
+        </div>
+        <div class="assembly-step">
+            <svg width="60" height="90" viewBox="0 0 60 90">
+                <ellipse cx="30" cy="80" rx="28" ry="8" fill="#c41e3a" opacity="0.8"/>
+                <rect x="27" y="15" width="6" height="55" fill="#1a5a3a"/>
+                <ellipse cx="30" cy="65" rx="25" ry="4" fill="#1a5a3a" opacity="0.9"/>
+                <ellipse cx="30" cy="55" rx="20" ry="3" fill="#1a5a3a" opacity="0.9"/>
+                <ellipse cx="30" cy="45" rx="15" ry="3" fill="#1a5a3a" opacity="0.9"/>
+                <ellipse cx="30" cy="35" rx="10" ry="2" fill="#1a5a3a" opacity="0.9"/>
+                <ellipse cx="30" cy="27" rx="6" ry="1.5" fill="#1a5a3a" opacity="0.9"/>
+                <polygon points="30,5 32,12 40,12 34,17 36,25 30,20 24,25 26,17 20,12 28,12" fill="#d4a574"/>
+            </svg>
+            <p><strong>Step 4</strong><br>星を飾って完成🌟</p>
+        </div>
+        </div>
+        
+        <div class="tree-steps">
+            <ol>
+                <li><strong>土台をつくる</strong><br>大きい円を下に、小さい円を上に重ねて、ジョイントで固定します。</li>
+                <li><strong>柱を立てる</strong><br>2つの柱パーツをジョイントで組み合わせ、土台の中央に差し込みます。</li>
+                <li><strong>フレーク（雪の結晶）を重ねる</strong><br>7枚のフレークを、<strong>下から大きい順</strong>に柱に通します。<br>フレークとフレークの間には<strong>リングを4個ずつ</strong>挟んで高さを調整します。<br>（フレーク &rarr; リング&times;4 &rarr; フレーク &rarr; リング&times;4 &rarr; ... の繰り返し）</li>
+                <li><strong>星を飾る</strong><br>一番上に星を差し込んで、完成です！</li>
+            </ol>
+        </div>
+        
+        <div class="caution-box">
+            <strong>⚠️ ご注意:</strong> 細い部材が多いので、折れないようにていねいに作業しましょう。特にフレーク（雪の結晶）の先端は繊細です。ゆっくり、やさしく扱ってください。
+        </div>
+    </div>
+    
+    </div><!-- /tree-making-section -->
+    
+    <hr class="section-divider">
+    
+    <!-- ima Design Labについて -->
+    <div class="future-section">
+    <h2 class="section-title">自然とデジタルが手を組む未来 &mdash; デジタルネイチャーな世界へ</h2>
+    
+    <p>これまで、「自然（木材）」と「デジタル（コード）」は正反対のものだと思われてきました。でも、本当にそうでしょうか？</p>
+    
+    <div class="highlight-box" style="text-align: center;">
+        <p style="font-size: 14px; margin: 0;"><strong>🌲 自然 + 💻 デジタル = 🤝 仲良く手を組む</strong></p>
+    </div>
+    
+    <div class="intro-box">
+        <p>「自然の振る舞いをコードで理解し、デジタルの力で自然の素材を最適に活かす」</p>
+    </div>
+    
+    <p>今日のワークショップで体験したように、私たちはコンピュータを使って自然の複雑さを記述し、デザインできるようになりました。これは、自然とデジタルが継ぎ目なく融合する新しい関係の始まりかもしれません。</p>
+    
+    <h3>ima Design Labでの実践 &mdash; 具体的な姿</h3>
+    <p>岩手を拠点とするima Design Lab｜松森木工所では、これらの理念を実際のビジネスとして実践しています：</p>
+    
+    <div class="forest-data">
+        <ul>
+            <li><strong>地消地産:</strong> 地域で消費するものを、地域の材と生産者が最適に生産します。必要な分だけ、その土地の木材特性に合わせてデザインを生成し、加工します。</li>
+            <li><strong>完全循環:</strong> 木屑は牛舎のベッドや果樹園の土壌へ、端材は黄金比でカット保存して木製タイルや小物に。「廃棄物」という概念がない世界を目指しています。</li>
+            <li><strong>家具サブスク:</strong> 所有ではなく循環。必要な期間だけ借り、メンテナンス後に次の人へ。一つの家具が複数の人の暮らしを豊かにします。</li>
+            <li><strong>レーザー加工:</strong> コードによるデザイン生成 &rarr; SVG出力 &rarr; レーザー加工まで、シームレスにつながります。</li>
+            <li><strong>NC加工:</strong> パラメトリックCADデザイン生成 &rarr; コード出力 &rarr; NC加工。データから製品への直結。</li>
+        </ul>
+    </div>
+    
+    <div class="about-vision">
+        私たちは「森と人と街」の合間から生まれる物語を、手仕事の職人のこころとデジタルの知性で編集し、満ち足りる空間体験の提供を通じて、想いと対価が循環する社会を目指しています。
+    </div>
+    
+    <p style="font-size: 11px; color: #666; margin-top: 10px;">今日のクリスマスツリーと唐松キューブは、この考え方のもとでデザイン・製作しました。</p>
+    
+    <!-- おわりに（同じページ内に収める） -->
+    <div class="ending-section" style="margin-top: 15px;">
+        <h3 style="text-align: center; border-left: none; padding-left: 0; font-size: 13px; color: #1a5a3a; margin-bottom: 10px;">おわりに</h3>
+        
+        <div class="ending-box" style="padding: 15px; margin: 10px 0;">
+            <p style="font-size: 11px; line-height: 1.8; margin-bottom: 8px;">私たちが暮らす岩手の森と水、環境すべてに自然のつながり・循環があること、<br>そして「自然とデジタルが出会うと、こんなことができるんだ」という小さな発見。</p>
+            <p style="font-size: 11px; line-height: 1.8; margin-bottom: 8px;">このツリーを飾るたび、キューブを手に取るたび、<br>今日の体験を思い出していただければ幸いです。</p>
+            <p class="ending-message" style="font-size: 14px; margin-top: 12px;">🎄 Merry Christmas &amp; Happy Holidays 🎄</p>
+        </div>
+        
+        <div class="credit" style="margin-top: 12px; padding-top: 10px;">
+            <p>Design &amp; Code by <strong>imazine</strong> (ima Design Lab) &amp; <strong>Claude・Cursor</strong></p>
+            <p>&copy; 2025 ima Design Lab｜松森木工所</p>
+        </div>
+    </div>
+    
+    </div><!-- /future-section -->
+
+</body>
+</html>
