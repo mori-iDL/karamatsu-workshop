@@ -43,7 +43,7 @@ const nRandom = Number(process.argv[2] ?? 150);
 for (let i = 0; i < nRandom; i++) combos.push([Math.floor(rnd() * 101), Math.floor(rnd() * 101), Math.floor(rnd() * 201) - 100]);
 
 let same = 0, diff = 0, legacyErrors = 0, newErrors = 0;
-const laser = Array.from({ length: 10 }, () => ({ outside: 0, faint: 0, texts: 0, thinnest: Infinity, maxLen: 0, maxLines: 0 }));
+const laser = Array.from({ length: 10 }, () => ({ clipped: 0, stray: 0, faint: 0, texts: 0, thinnest: Infinity, maxLen: 0, maxLines: 0 }));
 for (const [g, o, t] of combos) {
     for (let stage = 1; stage <= 9; stage++) {
         const L = legacyOps(stage, g, o, t);
@@ -55,9 +55,14 @@ for (const [g, o, t] of combos) {
             diff++;
             if (diff <= 5) console.log(`不一致: stage ${stage} gp${g} on${o} tf${t} (旧 ${L.ops.length} 命令 / 新 ${N.ops.length} 命令)`);
         }
-        const { check } = buildSvg(N.ops);
+        const { check, svg } = buildSvg(N.ops);
         const s = laser[stage];
-        if (check.outside) s.outside++;
+        if (check.clipped) s.clipped++;
+        // 切り落とした折れ線（M/L/Z だけのパス）の座標が 0〜300 に収まっているか
+        for (const [, d] of svg.matchAll(/ d="([^"]*)"/g)) {
+            if (/[AQC]/.test(d)) continue;
+            if (d.match(/-?\d+(\.\d+)?/g).some(v => Number(v) < 0 || Number(v) > 300)) s.stray++;
+        }
         if (check.faint) s.faint++;
         if (check.texts) s.texts++;
         s.thinnest = Math.min(s.thinnest, check.thinnestMm ?? Infinity);
@@ -68,10 +73,10 @@ for (const [g, o, t] of combos) {
 console.log(`\n照合 ${combos.length} 通り × 9 物語 = ${same + diff} 枚：一致 ${same}、不一致 ${diff}`);
 console.log(`描画エラー：旧版 ${legacyErrors} 枚、新版 ${newErrors} 枚`);
 console.log('\nレーザー用データの点検（全組み合わせのうち）');
-console.log('物語 | 面からはみ出す線がある | 半透明の線がある | 文字がある | 最も細い線(mm) | 線の総延長 最大(m) | 線の本数 最大');
+console.log('物語 | 面の外を切り落とした | 切り落とし後も外に残る座標 | 半透明の線がある | 文字がある | 最も細い線(mm) | 線の総延長 最大(m) | 線の本数 最大');
 for (let st = 1; st <= 9; st++) {
     const s = laser[st];
-    console.log(`${st} | ${s.outside} | ${s.faint} | ${s.texts} | ${s.thinnest.toFixed(3)} | ${(s.maxLen / 1000).toFixed(1)} | ${s.maxLines}`);
+    console.log(`${st} | ${s.clipped} | ${s.stray} | ${s.faint} | ${s.texts} | ${s.thinnest.toFixed(3)} | ${(s.maxLen / 1000).toFixed(1)} | ${s.maxLines}`);
 }
 console.log(`（各列の数は ${combos.length} 通り中の件数）`);
 process.exit(diff ? 1 : 0);

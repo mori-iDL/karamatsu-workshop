@@ -126,7 +126,7 @@ export function toSvgElements(ops, width = 300, height = 300) {
     let cur = null;       // 現在点
     let start = null;     // サブパスの始点
     const els = [];
-    const stats = { strokes: 0, fills: 0, texts: 0, lengthPx: 0, minWidth: Infinity, faint: 0, outside: 0 };
+    const stats = { strokes: 0, fills: 0, texts: 0, lengthPx: 0, minWidth: Infinity, faint: 0, clipped: 0 };
 
     const T = (x, y) => {
         const [a, b, c, d, e, f] = s.m;
@@ -142,43 +142,100 @@ export function toSvgElements(ops, width = 300, height = 300) {
     }).join('');
     const drawable = () => path.some(seg => seg.cmd !== 'M');
 
-    // パスのおおよその長さ（曲線は細かく刻んで測る）と、はみ出しの有無
-    const measure = () => {
-        let len = 0, out = false, p = null, sp = null;
-        const inside = (q) => q[0] >= -0.5 && q[0] <= width + 0.5 && q[1] >= -0.5 && q[1] <= height + 0.5;
-        const visit = (q) => { if (!inside(q)) out = true; };
+    // 39mm 角（0〜width, 0〜height）の外は、レーザーソフトが面の外まで焼かないよう幾何的に切り落とす。
+    // まずパスを折れ線に刻む（曲線・円弧は 0.5px 以下の刻み）。サブパスごとの点の列を返す。
+    const flatten = () => {
+        const subs = [];
+        let pts = null, p = null, sp = null;
+        const steps = (len) => Math.min(2000, Math.max(4, Math.ceil(len / 0.5)));
         for (const seg of path) {
-            if (seg.cmd === 'M') { p = sp = seg.pts[0]; visit(p); continue; }
-            if (seg.cmd === 'Z') { if (p && sp) len += Math.hypot(sp[0] - p[0], sp[1] - p[1]); p = sp; continue; }
-            if (seg.cmd === 'L') { const q = seg.pts[0]; len += Math.hypot(q[0] - p[0], q[1] - p[1]); visit(q); p = q; continue; }
+            if (seg.cmd === 'M') { if (pts && pts.length > 1) subs.push(pts); p = sp = seg.pts[0]; pts = [p]; continue; }
+            if (seg.cmd === 'Z') { if (pts && sp) { pts.push(sp); subs.push(pts); } p = sp; pts = [sp]; continue; }
+            if (seg.cmd === 'L') { p = seg.pts[0]; pts.push(p); continue; }
             if (seg.cmd === 'A') {
-                len += Math.abs(seg.r * seg.sweep);
-                for (let i = 0; i <= 16; i++) {
-                    const t = seg.a0 + seg.sweep * i / 16;
-                    visit([seg.cx + seg.r * Math.cos(t), seg.cy + seg.r * Math.sin(t)]);
+                const n = steps(Math.abs(seg.r * seg.sweep));
+                for (let i = 1; i <= n; i++) {
+                    const t = seg.a0 + seg.sweep * i / n;
+                    pts.push([seg.cx + seg.r * Math.cos(t), seg.cy + seg.r * Math.sin(t)]);
                 }
                 p = seg.end; continue;
             }
-            // Q / C：刻んで測る
+            // Q / C
             const ctrl = [p, ...seg.pts];
-            let prev = p;
-            for (let i = 1; i <= 16; i++) {
-                const t = i / 16;
-                let q;
-                if (seg.cmd === 'Q') {
-                    const u = 1 - t;
-                    q = [u * u * ctrl[0][0] + 2 * u * t * ctrl[1][0] + t * t * ctrl[2][0], u * u * ctrl[0][1] + 2 * u * t * ctrl[1][1] + t * t * ctrl[2][1]];
-                } else {
-                    const u = 1 - t;
-                    q = [0, 1].map(k => u * u * u * ctrl[0][k] + 3 * u * u * t * ctrl[1][k] + 3 * u * t * t * ctrl[2][k] + t * t * t * ctrl[3][k]);
-                }
-                len += Math.hypot(q[0] - prev[0], q[1] - prev[1]);
-                visit(q); prev = q;
+            let rough = 0;
+            for (let i = 1; i < ctrl.length; i++) rough += Math.hypot(ctrl[i][0] - ctrl[i - 1][0], ctrl[i][1] - ctrl[i - 1][1]);
+            const n = steps(rough);
+            for (let i = 1; i <= n; i++) {
+                const t = i / n, u = 1 - t;
+                pts.push(seg.cmd === 'Q'
+                    ? [0, 1].map(k => u * u * ctrl[0][k] + 2 * u * t * ctrl[1][k] + t * t * ctrl[2][k])
+                    : [0, 1].map(k => u * u * u * ctrl[0][k] + 3 * u * u * t * ctrl[1][k] + 3 * u * t * t * ctrl[2][k] + t * t * t * ctrl[3][k]));
             }
             p = seg.pts[seg.pts.length - 1];
         }
-        return { len, out };
+        if (pts && pts.length > 1) subs.push(pts);
+        return subs;
     };
+    const inside = (q) => q[0] >= 0 && q[0] <= width && q[1] >= 0 && q[1] <= height;
+    const lengthOf = (subs) => {
+        let len = 0;
+        for (const pts of subs) for (let i = 1; i < pts.length; i++) len += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        return len;
+    };
+    // 線：線分ごとに四角で切り（Liang–Barsky）、続いている部分をつないで折れ線にする
+    const clipSegment = (a, b) => {
+        let t0 = 0, t1 = 1;
+        const dx = b[0] - a[0], dy = b[1] - a[1];
+        for (const [pp, qq] of [[-dx, a[0]], [dx, width - a[0]], [-dy, a[1]], [dy, height - a[1]]]) {
+            if (pp === 0) { if (qq < 0) return null; continue; }
+            const r = qq / pp;
+            if (pp < 0) { if (r > t1) return null; if (r > t0) t0 = r; }
+            else { if (r < t0) return null; if (r < t1) t1 = r; }
+        }
+        return [t0 === 0 ? a : [a[0] + t0 * dx, a[1] + t0 * dy], t1 === 1 ? b : [a[0] + t1 * dx, a[1] + t1 * dy], t0 === 0, t1 === 1];
+    };
+    const clipStroke = (subs) => {
+        const out = [];
+        for (const pts of subs) {
+            let run = null;
+            for (let i = 1; i < pts.length; i++) {
+                const c = clipSegment(pts[i - 1], pts[i]);
+                if (!c) { if (run) out.push(run); run = null; continue; }
+                const [a, b, keepsStart, keepsEnd] = c;
+                if (run && keepsStart) run.push(b);
+                else { if (run) out.push(run); run = [a, b]; }
+                if (!keepsEnd) { out.push(run); run = null; }
+            }
+            if (run) out.push(run);
+        }
+        return out.filter(run => lengthOf([run]) > 1e-6);
+    };
+    // 塗り：サブパスごとの多角形を四角で切る（Sutherland–Hodgman）。向きが保たれるので nonzero の塗りも変わらない
+    const clipFill = (subs) => {
+        const edges = [
+            [(q) => q[0] >= 0, (a, b) => [0, a[1] + (0 - a[0]) / (b[0] - a[0]) * (b[1] - a[1])]],
+            [(q) => q[0] <= width, (a, b) => [width, a[1] + (width - a[0]) / (b[0] - a[0]) * (b[1] - a[1])]],
+            [(q) => q[1] >= 0, (a, b) => [a[0] + (0 - a[1]) / (b[1] - a[1]) * (b[0] - a[0]), 0]],
+            [(q) => q[1] <= height, (a, b) => [a[0] + (height - a[1]) / (b[1] - a[1]) * (b[0] - a[0]), height]],
+        ];
+        const out = [];
+        for (const poly of subs) {
+            let pts = poly;
+            for (const [isIn, cross] of edges) {
+                const res = [];
+                for (let i = 0; i < pts.length; i++) {
+                    const a = pts[(i + pts.length - 1) % pts.length], b = pts[i];
+                    if (isIn(b)) { if (!isIn(a)) res.push(cross(a, b)); res.push(b); }
+                    else if (isIn(a)) res.push(cross(a, b));
+                }
+                pts = res;
+                if (!pts.length) break;
+            }
+            if (pts.length > 2) out.push(pts);
+        }
+        return out;
+    };
+    const polyString = (subs, close) => subs.map(pts => 'M' + pts.map(q => f3(q[0]) + ' ' + f3(q[1])).join('L') + (close ? 'Z' : '')).join('');
 
     for (const op of ops) {
         const [name, ...a] = op;
@@ -252,21 +309,34 @@ export function toSvgElements(ops, width = 300, height = 300) {
             case 'stroke': {
                 if (!drawable()) break;
                 const c = parseColor(s.strokeStyle);
-                const { len, out } = measure();
-                stats.strokes++; stats.lengthPx += len; stats.minWidth = Math.min(stats.minWidth, s.lineWidth);
+                const subs = flatten();
+                let d = pathString(), kept = subs;
+                if (!subs.every(pts => pts.every(inside))) {
+                    // 39mm 角の外を切り落とす
+                    kept = clipStroke(subs);
+                    stats.clipped++;
+                    if (!kept.length) break;
+                    d = polyString(kept, false);
+                }
+                stats.strokes++; stats.lengthPx += lengthOf(kept); stats.minWidth = Math.min(stats.minWidth, s.lineWidth);
                 if (c.a < 1) stats.faint++;
-                if (out) stats.outside++;
-                els.push(`<path d="${pathString()}" fill="none" stroke="${hex(c.rgb)}"${c.a < 1 ? ` stroke-opacity="${f3(c.a)}"` : ''} stroke-width="${f3(s.lineWidth)}" stroke-linecap="${s.lineCap}" stroke-linejoin="${s.lineJoin}"/>`);
+                els.push(`<path d="${d}" fill="none" stroke="${hex(c.rgb)}"${c.a < 1 ? ` stroke-opacity="${f3(c.a)}"` : ''} stroke-width="${f3(s.lineWidth)}" stroke-linecap="${s.lineCap}" stroke-linejoin="${s.lineJoin}"/>`);
                 break;
             }
             case 'fill': {
                 if (!drawable()) break;
                 const c = parseColor(s.fillStyle);
-                const { out } = measure();
+                const subs = flatten();
+                let d = pathString();
+                if (!subs.every(pts => pts.every(inside))) {
+                    const kept = clipFill(subs);
+                    stats.clipped++;
+                    if (!kept.length) break;
+                    d = polyString(kept, true);
+                }
                 stats.fills++;
                 if (c.a < 1) stats.faint++;
-                if (out) stats.outside++;
-                els.push(`<path d="${pathString()}" fill="${hex(c.rgb)}"${c.a < 1 ? ` fill-opacity="${f3(c.a)}"` : ''} stroke="none"/>`);
+                els.push(`<path d="${d}" fill="${hex(c.rgb)}"${c.a < 1 ? ` fill-opacity="${f3(c.a)}"` : ''} stroke="none"/>`);
                 break;
             }
             case 'fillRect': {
@@ -275,8 +345,10 @@ export function toSvgElements(ops, width = 300, height = 300) {
                 // 白い背景の塗りはレーザーデータに入れない（旧版の SVG にも無い）
                 if (c.rgb.every(v => v === 255)) break;
                 const pts = [T(x, y), T(x + w, y), T(x + w, y + h), T(x, y + h)];
+                let kept = [pts];
+                if (!pts.every(inside)) { kept = clipFill([pts]); stats.clipped++; if (!kept.length) break; }
                 stats.fills++;
-                els.push(`<path d="M${pts.map(p => f3(p[0]) + ' ' + f3(p[1])).join('L')}Z" fill="${hex(c.rgb)}"${c.a < 1 ? ` fill-opacity="${f3(c.a)}"` : ''} stroke="none"/>`);
+                els.push(`<path d="${polyString(kept, true)}" fill="${hex(c.rgb)}"${c.a < 1 ? ` fill-opacity="${f3(c.a)}"` : ''} stroke="none"/>`);
                 break;
             }
             case 'strokeRect': case 'clearRect': break;
@@ -286,6 +358,7 @@ export function toSvgElements(ops, width = 300, height = 300) {
                 const fm = String(s.font).match(/(\d+(?:\.\d+)?)px\s+(.*)$/);
                 const size = fm ? fm[1] : '10', family = fm ? fm[2] : 'sans-serif';
                 const [m0, m1, m2, m3, m4, m5] = s.m;
+                if (!inside(T(x, y))) { stats.clipped++; break; }  // 起点が面の外の文字は入れない
                 const esc = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;');
                 stats.texts++;
                 els.push(`<text x="${f3(x)}" y="${f3(y)}" font-family="${family.replace(/"/g, "'")}" font-size="${size}" fill="${hex(c.rgb)}" transform="matrix(${[m0, m1, m2, m3, m4, m5].map(f3).join(' ')})">${esc}</text>`);

@@ -154,7 +154,7 @@ import { stageNames } from './js/stories.js';
       tag.textContent = d === 0 ? '画面は完全一致' : `画面 ${d} 画素ちがう`;
       tag.className = 'tag' + (d === 0 ? '' : ' bad');
       const notes = [`SVG差 ${sd === null ? '—' : sd.toFixed(2) + '%'}`, `線 ${check.lines.toLocaleString()}本`];
-      if (check.outside) notes.push(`面の外へ ${check.outside}本`);
+      if (check.clipped) notes.push(`面の外を切り落とし ${check.clipped}本`);
       if (check.faint) notes.push(`半透明 ${check.faint}個`);
       if (check.texts) notes.push('文字あり');
       $('n' + s).innerHTML = notes.map((x) => `<li>${x}</li>`).join('');

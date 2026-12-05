@@ -55,7 +55,7 @@ function updateLaserCheck() {
     const { check } = buildSvg(opsForSelected());
     const items = [];
     items.push(['ok', `線 ${check.lines.toLocaleString()} 本・総延長 約 ${(check.lengthMm / 1000).toFixed(1)} m`]);
-    if (check.outside) items.push(['warn', `39mm角の外にはみ出す線が ${check.outside} 本あります（画面では面の端で切れて見えます）`]);
+    if (check.clipped) items.push(['note', `39mm角の外にかかる ${check.clipped} 本は、外の部分を切り落としています（画面で見える形と同じです）`]);
     else items.push(['ok', '39mm角の中に収まっています']);
     if (check.faint) items.push(['warn', `画面で薄く見える線・点が ${check.faint} 個あります（レーザーでは濃さの差が出ないことがあります）`]);
     if (check.texts) items.push(['warn', '文字（∞）が入っています（レーザーソフトによっては文字のアウトライン化が要ります）']);

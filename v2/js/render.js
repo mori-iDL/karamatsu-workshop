@@ -78,7 +78,7 @@ ${els.join('\n')}
             lengthMm: stats.lengthPx * MM_PER_PX,
             thinnestMm: Number.isFinite(stats.minWidth) ? stats.minWidth * MM_PER_PX : null,
             faint: stats.faint,
-            outside: stats.outside,
+            clipped: stats.clipped,
         },
     };
 }
