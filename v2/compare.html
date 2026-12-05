@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>カラマツ新旧照合</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Old+Mincho:wght@700&display=swap">
+<style>
+/* VOICE work: スタッフが新旧を見比べて判断する作業台
+   IDEA 工房の検品台。同じ材を左右に並べ、焼き印の出来を確かめる
+   PICTURE 9つの物語ごとに 旧版画面 / 新版画面 / 旧版SVG / 新版SVG を一列に並べた照合表
+   COLOUR 白木の地 #f6f1e7、墨 #1d1b18、カラマツの緑 #3f6b3a、焼き色 #a4531f
+   TYPE Zen Old Mincho（見出し）+ Zen Kaku Gothic New（本文）
+   LAYOUT 上に題・結論の数字・つまみ。下に照合表。スマホでは1物語を2×2で */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#171512);--panel:light-dark(#fffdf8,#221f1b);--ink:light-dark(#1d1b18,#eee8dc);--muted:light-dark(#6b645a,#a69e90);--line:light-dark(#ddd4c4,#3a352e);--green:light-dark(#3f6b3a,#8fbf86);--burn:light-dark(#a4531f,#e08a52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Zen Kaku Gothic New',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,46px)/1.1 'Zen Old Mincho',serif;letter-spacing:-.02em;margin:0 0 8px}
+.lead{color:var(--muted);margin:0;max-width:62ch}
+.top{display:grid;gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}
+.verdict{display:flex;gap:28px;flex-wrap:wrap}
+.verdict div{white-space:nowrap}
+.big{font:700 clamp(40px,6vw,60px)/1 'Zen Old Mincho',serif;color:var(--green)}
+.big.bad{color:var(--burn)}
+.cap{font-size:14px;color:var(--muted)}
+.controls{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-block:1px solid var(--line)}
+.controls .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px 24px;align-items:center;padding-block:12px}
+label{display:grid;gap:2px;font-size:14px}
+label span{display:flex;justify-content:space-between}
+label b{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--green);height:28px}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--green)}
+button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.opt{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px;color:var(--muted)}
+.opt input{width:18px;height:18px;accent-color:var(--burn)}
+.heads,.row{display:grid;grid-template-columns:150px repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.heads{font-size:14px;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.row{padding-block:14px;border-bottom:1px solid var(--line)}
+.name{font-weight:700;line-height:1.35}
+.tag{display:inline-block;margin-top:6px;font-size:13px;font-weight:400;border-radius:4px;padding:1px 8px;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.tag.bad{background:color-mix(in srgb,var(--burn) 16%,transparent);color:var(--burn)}
+.notes{font-size:13px;font-weight:400;color:var(--muted);margin:6px 0 0;padding:0;list-style:none}
+.notes li{margin-top:2px}
+figure{margin:0}
+figure canvas,figure img{display:block;width:100%;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:6px}
+figcaption{display:none;font-size:13px;color:var(--muted);margin-top:4px}
+.foot{font-size:14px;color:var(--muted)}
+.foot a{color:var(--green)}
+@media(max-width:860px){.top{grid-template-columns:1fr}.controls .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.presets{grid-column:1/-1}}
+@media(max-width:600px){.heads{display:none}.row{grid-template-columns:repeat(2,minmax(0,1fr))}.name{grid-column:1/-1}figcaption{display:block}.controls .wrap{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1>カラマツの一生<br>新旧の照合</h1>
+      <p class="lead">同じつまみの値で、旧版（いま公開中）と新版の図柄を並べています。画面は1画素ずつ比べ、レーザー用SVGは描いた絵どうしを比べています。</p>
+    </div>
+    <div class="verdict" aria-live="polite">
+      <div><div class="big" id="v-screen">…</div><div class="cap">画面の図柄が一致</div></div>
+      <div><div class="big" id="v-svg">…</div><div class="cap">SVGの差（平均）</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="wrap">
+    <label for="gp"><span>成長の力強さ <b id="gp-v">70</b></span><input id="gp" type="range" min="0" max="100" value="70"></label>
+    <label for="on"><span>有機性 <b id="on-v">60</b></span><input id="on" type="range" min="0" max="100" value="60"></label>
+    <label for="tf"><span>時間の流れ <b id="tf-v">0</b></span><input id="tf" type="range" min="-100" max="100" value="0"></label>
+    <div class="presets">
+      <button data-p="40,30,-30">やわらかい</button>
+      <button data-p="90,80,50">ダイナミック</button>
+      <button data-p="70,60,0">バランス</button>
+      <button data-p="random">ランダム</button>
+    </div>
+  </div>
+</div>
+
+<main class="band">
+  <div class="wrap">
+    <div class="heads"><div>物語</div><div>旧版の画面</div><div>新版の画面</div><div>旧版のSVG</div><div>新版のSVG</div></div>
+    <div id="rows"></div>
+    <label class="opt" for="solid"><input id="solid" type="checkbox"> SVGの半透明を無視して見る（レーザーで濃さの差が出ない場合の近似）</label>
+  </div>
+</main>
+
+<footer class="band">
+  <div class="wrap foot">
+    <p>新版のアプリ本体は <a id="app-link" href="./index.html">こちら</a>。照合はブラウザの中で毎回やり直しています。</p>
+  </div>
+</footer>
+
+<script src="../canvas2svg.js"></script>
+<script src="./compare/legacy.js"></script>
+<script type="module">
+import { recordStage, paint, buildSvg } from './js/render.js';
+import { stageNames } from './js/stories.js';
+{
+  const legacy = window.createLegacy();
+  const $ = (id) => document.getElementById(id);
+  const rows = $('rows');
+  rows.innerHTML = Array.from({ length: 9 }, (_, i) => {
+    const s = i + 1;
+    return `<div class="row"><div class="name">${stageNames[s]}<br><span class="tag" id="t${s}">…</span><ul class="notes" id="n${s}"></ul></div>
+      <figure><canvas id="o${s}" width="300" height="300"></canvas><figcaption>旧版の画面</figcaption></figure>
+      <figure><canvas id="w${s}" width="300" height="300"></canvas><figcaption>新版の画面</figcaption></figure>
+      <figure><img id="os${s}" alt="旧版のSVG"><figcaption>旧版のSVG</figcaption></figure>
+      <figure><img id="ws${s}" alt="新版のSVG"><figcaption>新版のSVG</figcaption></figure></div>`;
+  }).join('');
+
+  const pixels = (c) => c.getContext('2d').getImageData(0, 0, 300, 300).data;
+  const diffCount = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 24) n++; return n; };
+  const svgUrl = (s) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+  const loadImg = (img, src) => new Promise((res) => { img.onload = () => res(img); img.onerror = () => res(null); img.src = src; });
+  const raster = (img) => { const c = document.createElement('canvas'); c.width = c.height = 300; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 300, 300); x.drawImage(img, 0, 0, 300, 300); return pixels(c); };
+  const solidify = (s) => s.replace(/\s(stroke|fill)-opacity="[^"]*"/g, '');
+
+  let run = 0;
+  async function render() {
+    const id = ++run;
+    const g = +$('gp').value, o = +$('on').value, t = +$('tf').value;
+    $('gp-v').textContent = g; $('on-v').textContent = o; $('tf-v').textContent = t;
+    let same = 0, svgDiffs = [];
+    for (let s = 1; s <= 9; s++) {
+      if (id !== run) return;
+      const oc = $('o' + s), wc = $('w' + s);
+      legacy.draw(oc, s, g, o, t);
+      const { ops } = recordStage(s, { growthPower: g, organicNature: o, timeFlow: t });
+      paint(wc, ops, { dpr: 1 });
+      const d = diffCount(pixels(oc), pixels(wc));
+      if (d === 0) same++;
+
+      const oldSvg = legacy.svg(s, g, o, t);
+      const { svg, check } = buildSvg(ops);
+      const solid = $('solid').checked;
+      const [oi, wi] = await Promise.all([
+        loadImg($('os' + s), svgUrl(solid ? solidify(oldSvg) : oldSvg)),
+        loadImg($('ws' + s), svgUrl(solid ? solidify(svg) : svg)),
+      ]);
+      if (id !== run) return;
+      const sd = oi && wi ? diffCount(raster(oi), raster(wi)) / 900 : null;
+      if (sd !== null) svgDiffs.push(sd);
+
+      const tag = $('t' + s);
+      tag.textContent = d === 0 ? '画面は完全一致' : `画面 ${d} 画素ちがう`;
+      tag.className = 'tag' + (d === 0 ? '' : ' bad');
+      const notes = [`SVG差 ${sd === null ? '—' : sd.toFixed(2) + '%'}`, `線 ${check.lines.toLocaleString()}本`];
+      if (check.outside) notes.push(`面の外へ ${check.outside}本`);
+      if (check.faint) notes.push(`半透明 ${check.faint}個`);
+      if (check.texts) notes.push('文字あり');
+      $('n' + s).innerHTML = notes.map((x) => `<li>${x}</li>`).join('');
+      await new Promise(requestAnimationFrame);
+    }
+    $('v-screen').textContent = `${same}/9`;
+    $('v-screen').className = 'big' + (same === 9 ? '' : ' bad');
+    const avg = svgDiffs.length ? svgDiffs.reduce((a, b) => a + b, 0) / svgDiffs.length : null;
+    $('v-svg').textContent = avg === null ? '—' : avg.toFixed(2) + '%';
+  }
+
+  let timer = null;
+  const later = () => { clearTimeout(timer); timer = setTimeout(render, 120); };
+  ['gp', 'on', 'tf'].forEach((k) => $(k).addEventListener('input', later));
+  $('solid').addEventListener('change', render);
+  document.querySelectorAll('[data-p]').forEach((b) => b.addEventListener('click', () => {
+    const v = b.dataset.p === 'random'
+      ? [Math.floor(Math.random() * 101), Math.floor(Math.random() * 101), Math.floor(Math.random() * 201) - 100]
+      : b.dataset.p.split(',').map(Number);
+    ['gp', 'on', 'tf'].forEach((k, i) => { $(k).value = v[i]; });
+    render();
+  }));
+  render();
+}
+</script>
+</body>
+</html>
