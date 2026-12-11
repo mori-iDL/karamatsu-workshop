@@ -50,13 +50,14 @@ export function recordStage(stage, { growthPower, organicNature, timeFlow } = pa
 }
 
 // 画面用：Canvas に描く。画面のきめ（devicePixelRatio）に合わせてくっきり描く。
-export function paint(canvas, ops, { dpr = 1, cssSize = null } = {}) {
+// solid（既定 true）：半透明の線を不透明で描き、レーザーの焼き上がりに合わせる。
+export function paint(canvas, ops, { dpr = 1, cssSize = null, solid = true } = {}) {
     canvas.width = Math.round(SIZE * dpr);
     canvas.height = Math.round(SIZE * dpr);
     if (cssSize) { canvas.style.width = cssSize; }
     const ctx = canvas.getContext('2d');
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    replay(ops, ctx);
+    replay(ops, ctx, { solid });
 }
 
 // レーザー用 SVG（Illustrator / LightBurn で開ける形）

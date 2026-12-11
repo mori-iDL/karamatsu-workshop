@@ -103,15 +103,28 @@ export class RecordingContext {
     measureText(t) { return { width: String(t).length * 6 }; }
 }
 
+// 半透明の色を、同じ色の不透明に直す（読めない色はそのまま返す）。
+// レーザーは透明度を見ずに同じ強さで焼くので、画面の見本も焼き上がりに合わせる（Zine 12/12）。
+export function solidColor(v) {
+    const c = parseColor(v);
+    return c && c.a < 1 ? hex(c.rgb) : v;
+}
+
 // ---- 1) 画面：記録を本物の Canvas に再生 ----
-export function replay(ops, ctx) {
+// solid: 半透明の線・塗りを不透明で描く（焼き上がりの見本）。false で旧版どおりの見た目。
+export function replay(ops, ctx, { solid = false } = {}) {
     for (const op of ops) {
-        if (op[0] === '=') ctx[op[1]] = op[2];
+        if (op[0] === '=') {
+            const v = solid && (op[1] === 'strokeStyle' || op[1] === 'fillStyle') ? solidColor(op[2]) : op[2];
+            ctx[op[1]] = v;
+        }
         else ctx[op[0]](...op.slice(1));
     }
 }
 
 // ---- 2) レーザー：記録から SVG の要素を作る ----
+// 半透明の線・塗りも不透明で書き出す（レーザーは透明度を見ずに同じ強さで焼くため。Zine 12/12）。
+// stats.faint はその「元は半透明だった」数。
 // Canvas の描き方（変換・現在点・円弧の向き・無効値の無視）をなぞって、
 // 変換を焼き込んだ絶対座標の <path> を出す。
 const f3 = (n) => {
@@ -320,7 +333,7 @@ export function toSvgElements(ops, width = 300, height = 300) {
                 }
                 stats.strokes++; stats.lengthPx += lengthOf(kept); stats.minWidth = Math.min(stats.minWidth, s.lineWidth);
                 if (c.a < 1) stats.faint++;
-                els.push(`<path d="${d}" fill="none" stroke="${hex(c.rgb)}"${c.a < 1 ? ` stroke-opacity="${f3(c.a)}"` : ''} stroke-width="${f3(s.lineWidth)}" stroke-linecap="${s.lineCap}" stroke-linejoin="${s.lineJoin}"/>`);
+                els.push(`<path d="${d}" fill="none" stroke="${hex(c.rgb)}" stroke-width="${f3(s.lineWidth)}" stroke-linecap="${s.lineCap}" stroke-linejoin="${s.lineJoin}"/>`);
                 break;
             }
             case 'fill': {
@@ -336,7 +349,7 @@ export function toSvgElements(ops, width = 300, height = 300) {
                 }
                 stats.fills++;
                 if (c.a < 1) stats.faint++;
-                els.push(`<path d="${d}" fill="${hex(c.rgb)}"${c.a < 1 ? ` fill-opacity="${f3(c.a)}"` : ''} stroke="none"/>`);
+                els.push(`<path d="${d}" fill="${hex(c.rgb)}" stroke="none"/>`);
                 break;
             }
             case 'fillRect': {
@@ -348,7 +361,8 @@ export function toSvgElements(ops, width = 300, height = 300) {
                 let kept = [pts];
                 if (!pts.every(inside)) { kept = clipFill([pts]); stats.clipped++; if (!kept.length) break; }
                 stats.fills++;
-                els.push(`<path d="${polyString(kept, true)}" fill="${hex(c.rgb)}"${c.a < 1 ? ` fill-opacity="${f3(c.a)}"` : ''} stroke="none"/>`);
+                if (c.a < 1) stats.faint++;
+                els.push(`<path d="${polyString(kept, true)}" fill="${hex(c.rgb)}" stroke="none"/>`);
                 break;
             }
             case 'strokeRect': case 'clearRect': break;

@@ -57,7 +57,7 @@ function updateLaserCheck() {
     items.push(['ok', `線 ${check.lines.toLocaleString()} 本・総延長 約 ${(check.lengthMm / 1000).toFixed(1)} m`]);
     if (check.clipped) items.push(['note', `39mm角の外にかかる ${check.clipped} 本は、外の部分を切り落としています（画面で見える形と同じです）`]);
     else items.push(['ok', '39mm角の中に収まっています']);
-    if (check.faint) items.push(['warn', `画面で薄く見える線・点が ${check.faint} 個あります（レーザーでは濃さの差が出ないことがあります）`]);
+    if (check.faint) items.push(['note', `元は半透明の線・点 ${check.faint} 個を、レーザーの焼き上がりに合わせて不透明で描いています（画面・SVGとも）`]);
     if (check.texts) items.push(['warn', '文字（∞）が入っています（レーザーソフトによっては文字のアウトライン化が要ります）']);
     box.innerHTML = '<details><summary>レーザー用データの点検（スタッフ向け）</summary><ul>' +
         items.map(([c, t]) => `<li class="${c}">${t}</li>`).join('') + '</ul></details>';
