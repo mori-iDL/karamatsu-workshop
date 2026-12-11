@@ -39,9 +39,19 @@ for (const [file, fn] of stages) {
 }
 
 const consts = ['stageNames', 'stageScenes', 'stageMagicTags', 'stageMagicDesc'];
-let stories = '// 自動生成: 旧版 index.html の物語テキストを一字一句そのまま取り出したもの。\n\n';
+let stories = '// 自動生成: 旧版 index.html の物語テキストを取り出し、下の「改良」だけを入れたもの。\n\n';
 for (const c of consts) {
   stories += 'export ' + extractBlock(new RegExp(`^        const ${c} = \\[`)).replace(/^\/\/[^\n]*\n/, '') + '\n\n';
+}
+// 改良：年数はワークショップ資料（v4）の「何十年」に揃える（旧版の「80年」は一次の出典が無い）。
+// 気候が刻まれるのは樹皮ではなく年輪なので、そこも直す。
+const edits = [
+  ['春夏秋冬、80年分の気候が樹皮に刻まれていく', '春夏秋冬、何十年分の気候が年輪に刻まれていく'],
+  ['年輪は宿り、80年の記憶が', '年輪は宿り、何十年もの記憶が'],
+];
+for (const [from, to] of edits) {
+  if (!stories.includes(from)) throw new Error('改良の元の文が見つからない: ' + from);
+  stories = stories.replace(from, to);
 }
 writeFileSync(join(root, 'v2/js/stories.js'), stories);
 console.log('ok');
