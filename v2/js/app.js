@@ -82,7 +82,7 @@ function downloadSVG() {
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        alert(`✅ SVGファイルをダウンロードしました！\n\nファイル名: ${filename}\n\n次は「Google Formsを開く」ボタンから提出してください。`);
+        alert(`✅ SVGファイルをダウンロードしました！\n\nファイル名: ${filename}`);
     } catch (error) {
         console.error('ダウンロードエラー:', error);
         alert(`❌ ダウンロードエラー: ${error.message}`);
@@ -232,9 +232,15 @@ function downloadImage() {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
+        if (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+            (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ||
+            /Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent)) {
+            showCardOverlay(url);
+            return;
+        }
         a.download = `karamatsu-cycle-${Date.now()}.png`;
         a.click();
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
     });
 }
 
@@ -402,7 +408,7 @@ function downloadCardImage() {
     textY += 30;
     ctx.font = '11px "Helvetica Neue", Arial, sans-serif';
     ctx.fillStyle = '#bdc3c7';
-    ctx.fillText('森が育む、いのちの循環 — いろはすが生まれる岩手の森', cardWidth / 2, textY);
+    ctx.fillText('森が育む、いのちの循環 — い･ろ･は･すが生まれる岩手の森', cardWidth / 2, textY);
     
     textY += 14;
     ctx.font = '10px "Helvetica Neue", Arial, sans-serif';
@@ -447,24 +453,42 @@ function downloadCardImage() {
     // 画像として保存（動的サイズのキャンバスを使用）
     outputCanvas.toBlob((blob) => {
         const url = URL.createObjectURL(blob);
+        // iPhone・iPad（iPadOS は Mac と名乗る）や、アプリ内ブラウザでは download が効かないことがあるので、
+        // ページの中に画像を大きく出して「長押しで保存」してもらう（新しいタブもポップアップも使わない）。
+        const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+            (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+        const inApp = /Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
+        if (isIOS || inApp) {
+            showCardOverlay(url);
+            return;
+        }
         const a = document.createElement('a');
         a.href = url;
         a.download = `karamatsu_stage${stage}_card.png`;
-        
-        // スマホ対応: クリックイベントをシミュレート
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        
-        // iOSの場合は新しいタブで開く（ダウンロードできない場合の代替）
-        if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
-            // Blobを新しいウィンドウで表示
-            window.open(url, '_blank');
-            alert('📱 画像が新しいタブで開きました。\n長押しして「画像を保存」を選択してください。');
-        } else {
-            URL.revokeObjectURL(url);
-        }
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
     }, 'image/png');
+}
+
+// スマホ用：カード画像をページの中に出し、長押しで保存してもらう
+function showCardOverlay(url) {
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.85);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;padding:16px;';
+    const note = document.createElement('p');
+    note.textContent = '画像を長押しして「写真に保存」をえらんでね';
+    note.style.cssText = 'color:#fff;font-size:16px;font-weight:600;margin:8px 0 12px;text-align:center;';
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = 'カード画像';
+    img.style.cssText = 'max-width:100%;height:auto;border-radius:8px;-webkit-touch-callout:default;';
+    const close = document.createElement('button');
+    close.textContent = '✕ とじる';
+    close.style.cssText = 'margin:16px 0;padding:10px 24px;font-size:16px;border:none;border-radius:20px;background:#fff;color:#2c3e50;';
+    close.addEventListener('click', () => { overlay.remove(); URL.revokeObjectURL(url); });
+    overlay.append(note, img, close);
+    document.body.appendChild(overlay);
 }
 
 function updateParamDisplay() {
@@ -481,7 +505,6 @@ function selectStage(stageNumber) {
         const canvas = document.getElementById(`canvas-${i}`);
         const cell = canvas.parentElement;
         cell.classList.remove('selected');
-        cell.style.border = '3px solid #34495e'; // デフォルトに戻す
     }
     
     // 選択されたcanvasをハイライト（新しいクラスを使用）
@@ -586,6 +609,10 @@ Object.assign(window, {
 });
 
 // 初期化（module は読み込み後に動くので、そのまま描く）
+// レーザー用SVGとフォーム提出の欄は、今年は先生が先に刻印するのでスタッフだけに出す（URLの末尾に ?staff）。
+if (new URLSearchParams(location.search).has('staff')) {
+    document.getElementById('staff-section').hidden = false;
+}
 generateAllPatterns();
 setupStageSelection();
 updateParamDisplay();

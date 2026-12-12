@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>森が育む、いのちの循環 — いろはすが生まれる岩手の森とデジタルデザイン</title>
+    <title>森が育む、いのちの循環 — い･ろ･は･すが生まれる岩手の森とデジタルデザイン</title>
     <style>
         * {
             margin: 0;
@@ -791,13 +791,13 @@
 <body>
     <div class="container">
         <h1>森が育む、いのちの循環</h1>
-        <p class="subtitle">いろはすが生まれる岩手の森とデジタルデザイン</p>
+        <p class="subtitle">い･ろ･は･すが生まれる岩手の森とデジタルデザイン</p>
         
         <div class="story">
             <h2>雪深い盛岡で育つ、唐松の記憶</h2>
             <p>種が雪に包まれた冬から始まり、芽吹き、成長し、木材となり、職人の手で加工され、そして端材となっても記憶を持ち続ける。
             <br>あなたのパラメータが、この木の一生に息を吹き込みます。
-            <br>9つのキューブが語る、終わりなき循環の物語。</p>
+            <br>9つの図柄が語る、終わりなき循環の物語。</p>
         </div>
         
         <div class="controls">
@@ -811,11 +811,11 @@
             
             <div class="control-group" style="position: relative;">
                 <div class="control-label">
-                    <span>成長の力強さ (風雪に耐える強さ)<span class="param-help" onclick="toggleTooltip('growth-tooltip')">?</span></span>
+                    <span>成長度 (風雪に耐える強さ)<span class="param-help" onclick="toggleTooltip('growth-tooltip')">?</span></span>
                     <span class="control-value" id="growth-value">70%</span>
                 </div>
                 <div class="tooltip" id="growth-tooltip">
-                    <strong>🌲 成長の力強さとは？</strong><br>
+                    <strong>🌲 成長度とは？</strong><br>
                     木の成長度合いを変えます。複雑さ、密度、サイズに影響。<br>
                     <em>→「若々しい木」と「老木」、どちらの物語を描きますか？</em>
                 </div>
@@ -837,11 +837,11 @@
             
             <div class="control-group" style="position: relative;">
                 <div class="control-label">
-                    <span>時間の流れ (過去 ← → 未来)<span class="param-help" onclick="toggleTooltip('time-tooltip')">?</span></span>
+                    <span>時間軸 (過去 ← → 未来)<span class="param-help" onclick="toggleTooltip('time-tooltip')">?</span></span>
                     <span class="control-value" id="time-value">0</span>
                 </div>
                 <div class="tooltip" id="time-tooltip">
-                    <strong>⏳ 時間の流れとは？</strong><br>
+                    <strong>⏳ 時間軸とは？</strong><br>
                     過去・現在・未来のどの時点を強調するかを変えます。<br>
                     <em>→「種子の記憶」「今の成長」「未来への旅立ち」、どこに焦点を当てますか？</em>
                 </div>
@@ -915,16 +915,16 @@
         </div>
         
         <!-- 松森さん用完全版（SVGダウンロード機能付き） -->
-        <div class="download-section">
+        <div class="download-section" id="staff-section" hidden>
             <h3>🎯 レーザー加工用データのダウンロード</h3>
             <p>気に入った図柄をクリックして選択し、パラメータを調整したら、下のボタンでSVGファイルをダウンロードしてください。</p>
             
             <div class="selected-stage-info" id="selected-info">
                 <h4>選択中：<span id="selected-stage-name">ステージを選択してください</span></h4>
                 <div class="param-display">
-                    <div class="param-item">成長の力強さ: <span id="param-gp-display">70</span></div>
-                    <div class="param-item">有機的な自然性: <span id="param-on-display">60</span></div>
-                    <div class="param-item">時間の流れ: <span id="param-tf-display">0</span></div>
+                    <div class="param-item">成長度: <span id="param-gp-display">70</span></div>
+                    <div class="param-item">有機性: <span id="param-on-display">60</span></div>
+                    <div class="param-item">時間軸: <span id="param-tf-display">0</span></div>
                 </div>
             </div>
             
