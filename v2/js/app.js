@@ -228,21 +228,7 @@ function downloadImage() {
         outCtx.drawImage(canvas, col * 300, row * 300, 300, 300);
     }
     
-    outputCanvas.toBlob((blob) => {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        if (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-            (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ||
-            /Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent)) {
-            URL.revokeObjectURL(url);
-            showCardOverlay(outputCanvas.toDataURL('image/png'), '9つの図柄の画像');
-            return;
-        }
-        a.download = `karamatsu-cycle-${Date.now()}.png`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 10000);
-    });
+    saveCanvasImage(outputCanvas, `karamatsu-cycle-${Date.now()}.png`, '9つの図柄の画像');
 }
 
 function downloadCardImage() {
@@ -452,21 +438,31 @@ function downloadCardImage() {
     const outputCanvas = finalCanvas;
     
     // 画像として保存（動的サイズのキャンバスを使用）
-    outputCanvas.toBlob((blob) => {
+    saveCanvasImage(outputCanvas, `karamatsu_stage${stage}_card.png`, 'カード画像');
+}
+
+const SAVE_FAIL = 'うまく画像を作れませんでした。もういちど おしてね。';
+
+// 画像の保存。iPhone・iPad（iPadOS は Mac と名乗る）やアプリ内ブラウザ（LINE など）では download が効かないことがあるので、
+// ページの中に画像を大きく出して「長押しで保存」してもらう（新しいタブもポップアップも使わない）。
+function saveCanvasImage(canvas, filename, altText) {
+    const ua = navigator.userAgent;
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    const inApp = /Line\/|FBAN|FBAV|Instagram/i.test(ua);
+    if (isIOS || inApp) {
+        // data: URL で出す（blob: URL は Android の LINE 内ブラウザなどで長押し保存に失敗しやすい）
+        let dataUrl;
+        try { dataUrl = canvas.toDataURL('image/png'); } catch (e) { dataUrl = null; }
+        if (!dataUrl || dataUrl === 'data:,') { alert(SAVE_FAIL); return; }
+        showCardOverlay(dataUrl, altText);
+        return;
+    }
+    canvas.toBlob((blob) => {
+        if (!blob) { alert(SAVE_FAIL); return; }
         const url = URL.createObjectURL(blob);
-        // iPhone・iPad（iPadOS は Mac と名乗る）や、アプリ内ブラウザでは download が効かないことがあるので、
-        // ページの中に画像を大きく出して「長押しで保存」してもらう（新しいタブもポップアップも使わない）。
-        const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-            (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-        const inApp = /Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
-        if (isIOS || inApp) {
-            URL.revokeObjectURL(url);
-            showCardOverlay(outputCanvas.toDataURL('image/png'), 'カード画像');
-            return;
-        }
         const a = document.createElement('a');
         a.href = url;
-        a.download = `karamatsu_stage${stage}_card.png`;
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -474,12 +470,16 @@ function downloadCardImage() {
     }, 'image/png');
 }
 
-// スマホ用：画像をページの中に出し、長押しで保存してもらう。
-// 画像は data: URL で渡す（blob: URL は Android の LINE 内ブラウザなどで長押し保存に失敗しやすい）。
+// スマホ用：画像をページの中に出し、長押しで保存してもらう
 function showCardOverlay(url, altText = 'カード画像') {
+    const opener = document.activeElement;
     const overlay = document.createElement('div');
-    overlay.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.85);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;padding:16px;';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'card-overlay-note');
+    overlay.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;z-index:1000;background:rgba(0,0,0,0.85);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;padding:16px;';
     const note = document.createElement('p');
+    note.id = 'card-overlay-note';
     note.textContent = '画像を長押しして、ほぞんしてね（iPhone は「写真に保存」）';
     note.style.cssText = 'color:#fff;font-size:16px;font-weight:600;margin:8px 0 12px;text-align:center;';
     const img = document.createElement('img');
@@ -489,9 +489,20 @@ function showCardOverlay(url, altText = 'カード画像') {
     const close = document.createElement('button');
     close.textContent = '✕ とじる';
     close.style.cssText = 'margin:16px 0;padding:10px 24px;font-size:16px;border:none;border-radius:20px;background:#fff;color:#2c3e50;';
-    close.addEventListener('click', () => { overlay.remove(); });
+    const done = () => {
+        overlay.remove();
+        document.removeEventListener('keydown', onKey);
+        if (opener && opener.focus) opener.focus();
+    };
+    const onKey = (e) => {
+        if (e.key === 'Escape') done();
+        if (e.key === 'Tab') { e.preventDefault(); close.focus(); } // ボタンは「とじる」だけなので、その中にとどめる
+    };
+    close.addEventListener('click', done);
+    document.addEventListener('keydown', onKey);
     overlay.append(note, img, close);
     document.body.appendChild(overlay);
+    close.focus({ preventScroll: true });
 }
 
 function updateParamDisplay() {
