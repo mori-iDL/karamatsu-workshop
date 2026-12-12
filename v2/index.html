@@ -869,6 +869,8 @@
             </div>
         </div>
         
+        <p class="pick-hint" style="text-align:center;font-size:15px;font-weight:600;color:#2c3e50;margin:16px 8px 8px;">👆 すきな図柄を1つタップしてえらんでから、「🎴 カード保存」をおしてね</p>
+
         <div class="grid" id="pattern-grid">
             <div class="cell">
                 <span class="cell-label">1. 種 - 雪に眠る</span>
@@ -917,7 +919,7 @@
         <!-- 松森さん用完全版（SVGダウンロード機能付き） -->
         <div class="download-section" id="staff-section" hidden>
             <h3>🎯 レーザー加工用データのダウンロード</h3>
-            <p>気に入った図柄をクリックして選択し、パラメータを調整したら、下のボタンでSVGファイルをダウンロードしてください。</p>
+            <p>（スタッフ用）気に入った図柄をクリックして選択し、パラメータを調整したら、下のボタンでSVGファイルをダウンロードしてください。</p>
             
             <div class="selected-stage-info" id="selected-info">
                 <h4>選択中：<span id="selected-stage-name">ステージを選択してください</span></h4>
@@ -933,21 +935,6 @@
                 📥 SVGファイルをダウンロード（39mm×39mm）
             </button>
             
-            <div style="margin-top: 20px; padding-top: 20px; border-top: 2px solid rgba(255,255,255,0.3);">
-                <p style="font-size: 16px; margin-bottom: 15px; font-weight: 600;">📝 デザイン提出はこちらから</p>
-                <button class="btn-svg-download" onclick="openGoogleForms()" style="background: #27ae60;">
-                    📋 Google Formsを開く
-                </button>
-                
-                <!-- QRコード表示エリア -->
-                <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.95); border-radius: 10px; text-align: center;">
-                    <p style="color: #2c3e50; font-size: 14px; margin-bottom: 10px; font-weight: 600;">または、スマホでこのQRコードをスキャン</p>
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://forms.gle/VoKPj8Gxz8Qa9B4i6" 
-                         alt="Google Forms QRコード" 
-                         style="width: 150px; height: 150px; border: 2px solid #2c3e50; border-radius: 8px;">
-                    <p style="color: #7f8c8d; font-size: 12px; margin-top: 10px;">Google Forms 提出用</p>
-                </div>
-            </div>
         </div>
     </div>
 

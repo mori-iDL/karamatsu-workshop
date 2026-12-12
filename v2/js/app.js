@@ -235,7 +235,8 @@ function downloadImage() {
         if (/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
             (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1) ||
             /Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent)) {
-            showCardOverlay(url);
+            URL.revokeObjectURL(url);
+            showCardOverlay(outputCanvas.toDataURL('image/png'), '9つの図柄の画像');
             return;
         }
         a.download = `karamatsu-cycle-${Date.now()}.png`;
@@ -246,7 +247,7 @@ function downloadImage() {
 
 function downloadCardImage() {
     if (!selectedStage) {
-        alert('ステージを選択してください');
+        alert('👆 まず、9つの図柄から1つをタップしてえらんでね。');
         return;
     }
     
@@ -399,10 +400,10 @@ function downloadCardImage() {
     ctx.stroke();
     
     textY += 16;
-    ctx.font = '11px "Helvetica Neue", Arial, sans-serif';
+    ctx.font = '12px "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif';
     ctx.fillStyle = '#95a5a6';
     ctx.textAlign = 'center';
-    ctx.fillText(`Growth: ${growthPower}%  |  Organic: ${organicNature}%  |  Time: ${timeFlow}`, cardWidth / 2, textY);
+    ctx.fillText(`成長度 ${growthPower}%  ｜  有機性 ${organicNature}%  ｜  時間軸 ${timeFlow}`, cardWidth / 2, textY);
     
     // === フッター（コンテンツに続く位置） ===
     textY += 30;
@@ -459,7 +460,8 @@ function downloadCardImage() {
             (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
         const inApp = /Line\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
         if (isIOS || inApp) {
-            showCardOverlay(url);
+            URL.revokeObjectURL(url);
+            showCardOverlay(outputCanvas.toDataURL('image/png'), 'カード画像');
             return;
         }
         const a = document.createElement('a');
@@ -472,21 +474,22 @@ function downloadCardImage() {
     }, 'image/png');
 }
 
-// スマホ用：カード画像をページの中に出し、長押しで保存してもらう
-function showCardOverlay(url) {
+// スマホ用：画像をページの中に出し、長押しで保存してもらう。
+// 画像は data: URL で渡す（blob: URL は Android の LINE 内ブラウザなどで長押し保存に失敗しやすい）。
+function showCardOverlay(url, altText = 'カード画像') {
     const overlay = document.createElement('div');
     overlay.style.cssText = 'position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.85);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;padding:16px;';
     const note = document.createElement('p');
-    note.textContent = '画像を長押しして「写真に保存」をえらんでね';
+    note.textContent = '画像を長押しして、ほぞんしてね（iPhone は「写真に保存」）';
     note.style.cssText = 'color:#fff;font-size:16px;font-weight:600;margin:8px 0 12px;text-align:center;';
     const img = document.createElement('img');
     img.src = url;
-    img.alt = 'カード画像';
+    img.alt = altText;
     img.style.cssText = 'max-width:100%;height:auto;border-radius:8px;-webkit-touch-callout:default;';
     const close = document.createElement('button');
     close.textContent = '✕ とじる';
     close.style.cssText = 'margin:16px 0;padding:10px 24px;font-size:16px;border:none;border-radius:20px;background:#fff;color:#2c3e50;';
-    close.addEventListener('click', () => { overlay.remove(); URL.revokeObjectURL(url); });
+    close.addEventListener('click', () => { overlay.remove(); });
     overlay.append(note, img, close);
     document.body.appendChild(overlay);
 }
@@ -533,34 +536,6 @@ function setupStageSelection() {
     }
 }
 
-function openGoogleForms() {
-    // ステージが選択されていない場合は警告
-    if (!selectedStage) {
-        alert('⚠️ まずステージを選択してください！\n\n9つの図柄から1つをタップして選んでください。');
-        return;
-    }
-    
-    // Google Forms のベースURL
-    const baseURL = 'https://docs.google.com/forms/d/e/1FAIpQLSculJGoaf-RFp6xwAu9f0uO5ZA-iI2UnG5Vh2TJ_4erQs0e5A/viewform';
-    
-    // ステージ名（Google Formsのドロップダウンに合わせる）
-    const stageName = stageNames[selectedStage];
-    
-    // URLパラメータを構築
-    const params = new URLSearchParams({
-        'usp': 'pp_url',
-        'entry.1770126510': stageName,           // ステージ番号
-        'entry.494646067': growthPower,          // 成長の力強さ
-        'entry.268095774': organicNature,        // 有機的な自然性
-        'entry.939822168': timeFlow              // 時間の流れ
-    });
-    
-    // 完全なURLを生成
-    const formsURL = `${baseURL}?${params.toString()}`;
-    
-    // 新しいタブでFormsを開く
-    window.open(formsURL, '_blank');
-}
 
 // ========================================
 // つまみ（連続で動かしている間は描画を少し待つ）
@@ -605,11 +580,11 @@ document.addEventListener('click', function(e) {
 // HTML の onclick から呼ぶもの
 Object.assign(window, {
     applyPreset, applyRandom, toggleTooltip, saveCurrentState, hideCompare,
-    regenerateAll, downloadImage, downloadCardImage, downloadSVG, openGoogleForms,
+    regenerateAll, downloadImage, downloadCardImage, downloadSVG,
 });
 
 // 初期化（module は読み込み後に動くので、そのまま描く）
-// レーザー用SVGとフォーム提出の欄は、今年は先生が先に刻印するのでスタッフだけに出す（URLの末尾に ?staff）。
+// レーザー用SVGの欄は、今年は先生が先に刻印するのでスタッフだけに出す（URLの末尾に ?staff）。去年の Google Forms 提出は 2026-12-13 に外した。
 if (new URLSearchParams(location.search).has('staff')) {
     document.getElementById('staff-section').hidden = false;
 }
