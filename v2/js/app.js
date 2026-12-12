@@ -228,12 +228,12 @@ function downloadImage() {
         outCtx.drawImage(canvas, col * 300, row * 300, 300, 300);
     }
     
-    saveCanvasImage(outputCanvas, `karamatsu-cycle-${Date.now()}.png`, '9つの図柄の画像');
+    saveCanvasImage(outputCanvas, `karamatsu-cycle-${Date.now()}.png`, '9つのステージの画像');
 }
 
 function downloadCardImage() {
     if (!selectedStage) {
-        alert('👆 まず、9つの図柄から1つをタップしてえらんでね。');
+        alert('👆 まず、9つのステージから1つをタップしてえらんでね。');
         return;
     }
     
