@@ -1,7 +1,7 @@
-# カラマツの一生 v2（作り直し版・試作）
+# カラマツの一生 v2（作り直し版）
 
-ルートの `index.html`（いま GitHub Pages で公開中の版）には手を入れず、作り直した版をこの `v2/` に置いています。
-公開の切り替えは、見比べて問題がないと決めてから行います。
+2026-12-12 にZineのOKを受けて公開を切り替えました。ルートの `index.html`（GitHub Pages の公開URL）は、この `v2/index.html` と同じ中身で `./v2/js/app.js` を読みます。
+昨年（2025）の旧版は `legacy-2025.html` に残しています（照合と見比べの基準）。
 
 ## 何が変わったか
 
@@ -35,7 +35,7 @@
 
 ```
 node tools/verify.mjs        # 旧版と新版の描画命令を、プリセット・格子・ランダム計約230通り×9物語で照合
-node tools/build-legacy.mjs  # 旧版 index.html を直したら compare/legacy.js を作り直す
+node tools/build-legacy.mjs  # 旧版 legacy-2025.html を直したら compare/legacy.js を作り直す
 ```
 
 ブラウザで `v2/compare.html` を開くと、旧版の画面・新版の画面・旧版SVG・新版SVGが並び、画素の一致を数えます。

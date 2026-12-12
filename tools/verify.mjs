@@ -9,7 +9,7 @@ import { RecordingContext } from '../v2/js/recorder.js';
 import { recordStage, buildSvg } from '../v2/js/render.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const lines = readFileSync(join(root, 'index.html'), 'utf8').split('\n');
+const lines = readFileSync(join(root, 'legacy-2025.html'), 'utf8').split('\n');
 const from = lines.findIndex(l => /^        let growthPower = 70;/.test(l));
 const to = lines.findIndex(l => /^        function generateAllPatterns\(/.test(l));
 const legacySrc = lines.slice(from, to).join('\n');
